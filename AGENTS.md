@@ -1,0 +1,57 @@
+# ppt-engine — Agent Guidelines
+
+YAML 驱动的 PPT 生成引擎，v2.0.0 模块化架构。
+
+## Build & Test
+
+```bash
+bun test                                    # 运行所有单元测试（13 个，全应通过）
+bun run lint                                # ESLint 检查 src/（零 error）
+bun run.js content/demo.yaml --verbose      # 端到端生成演示 PPT
+bun run.js --list-types                     # 列出已注册的 slide 类型
+bun run.js --list-themes                    # 列出可用主题
+```
+
+修改任何 `src/` 文件后，必须 `bun test && bun run lint` 全部通过再提交。
+
+## Architecture
+
+```
+src/cli.js          CLI 入口，参数解析
+src/engine.js       核心编排：读 YAML → 校验 → 解析主题 → 逐页渲染 → 写文件
+src/validate.js     YAML 结构校验，友好报错
+src/logger.js       统一日志（setLevel: quiet/normal/verbose）
+src/theme/
+  palettes.js       6 个内置配色预设（颜色值不含 # 前缀）
+  index.js          resolveTheme()：preset > 外部 YAML > 手写 colors
+src/renderers/
+  registry.js       渲染器 Map，async loadPlugins() 扫描 plugins/
+  helpers.js        addSlideMeta()：顶部装饰线 + 标题 + 副标题
+  <type>.js         每种 slide 类型独立文件（11 个内置）
+plugins/            外部插件目录，放 .js 文件即自动注册
+themes/             外部主题目录，放 .yaml 文件即可用
+content/            内容 YAML 文件（用户编写）
+tests/              bun:test 单元测试
+```
+
+## Conventions
+
+**ESM-only**：项目 `"type": "module"`，所有文件使用 `import/export`，禁止 `require()`。
+
+**新增 slide 类型**：在 `plugins/` 创建 `.js` 文件，导出 `export const type` 和 `export function render(pres, s, C, font)`。不需要改核心代码。参考 `plugins/quote.js`。
+
+**新增主题**：在 `themes/` 创建 `.yaml` 文件，字段参考 `themes/example.yaml`。颜色值不带 `#`。
+
+**PptxGenJS 关键规则**：
+
+- 颜色不要 `#` 前缀：`"FF0000"` 而非 `"#FF0000"`
+- 不要复用 option 对象，每次新建
+- 使用 `bullet: true`，不要 unicode `•`
+
+**输出路径优先级**：CLI `-o` > `meta.output` > `output/<name>.pptx`
+
+**跳过某页调试**：在 slide 上加 `disabled: true`，不删内容。
+
+## Skill
+
+详细的 YAML 编写参考和 slide 类型速查：`references/ppt-engine/SKILL.md`
