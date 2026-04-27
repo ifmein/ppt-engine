@@ -1,8 +1,4 @@
 /**
- * 共享辅助函数
- */
-
-/**
  * 在幻灯片顶部添加标题、副标题、装饰条
  */
 function addSlideMeta(sl, pres, slideDef, C, font) {

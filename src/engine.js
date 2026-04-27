@@ -73,6 +73,14 @@ async function buildFromFile(yamlPath, opts = {}) {
   pres.title = doc.meta?.title || "";
   pres.subject = doc.meta?.subject || "";
 
+  // 设置演示文稿级默认字体（对 PowerPoint 的文档主题生效）
+  if (font.title || font.body) {
+    pres.theme = {
+      headFontFace: font.title || undefined,
+      bodyFontFace: font.body || undefined,
+    };
+  }
+
   // 逐页渲染
   const typeSummary = {};
   for (const slideDef of activatedSlides) {

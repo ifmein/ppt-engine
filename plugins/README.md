@@ -7,7 +7,7 @@
 ```js
 // plugins/my-type.js
 
-const { addSlideMeta } = require("../src/renderers/helpers");
+import { addSlideMeta } from "../src/renderers/helpers.js";
 
 function render(pres, s, C, font) {
   const sl = pres.addSlide();
@@ -28,7 +28,8 @@ function render(pres, s, C, font) {
   });
 }
 
-module.exports = { type: "my-type", render };
+export const type = "my-type";
+export { render };
 ```
 
 然后在 YAML 中使用：

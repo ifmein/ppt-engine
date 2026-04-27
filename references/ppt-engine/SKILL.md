@@ -91,8 +91,8 @@ theme:
   colors: # 可选，手写颜色覆盖预设
     primary: "C41E3A"
   font:
-    title: "Microsoft YaHei"
-    body: "Microsoft YaHei"
+    title: "Source Han Sans CN"   # 思源黑体（已安装到本机）
+    body: "Source Han Sans CN"    # 可选: Microsoft YaHei / Arial / 其他系统字体
 
 slides:
   # 按顺序定义每一页
