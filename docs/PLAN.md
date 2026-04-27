@@ -248,6 +248,6 @@ addVisualSlot(sl, pres, visual, fallbackBox, theme);
 
 - [x] 为 `cards` 增加 `items[].image`
 - [x] 为 `columns` 增加图标与图片二选一能力
-- [ ] 为 `cover` 增加 `backgroundImage`
-- [ ] 为图片增加 `fit: contain | cover` 等更细粒度控制
-- [ ] 为占位块增加 `label`、`tone`、`icon` 等视觉配置
+- [x] 为 `cover` 增加 `backgroundImage`
+- [x] 为图片增加 `fit: contain | cover` 等更细粒度控制
+- [x] 为占位块增加 `label`、`tone`、`icon` 等视觉配置

@@ -281,10 +281,12 @@ slides:
 
 ### 图片使用说明
 
-- 内置图片能力：`cover.heroImage` 与 `content.image` 已支持本地图片与文字占位块。
+- 内置图片能力：`cover.heroImage`、`cover.backgroundImage` 与 `content.image` 已支持本地图片与文字占位块。
 - 插件图片能力：`rich-content` 与 `freeform` 仍是复杂图文排版的首选。
 - 图片请优先使用本地文件路径，写在 `path` 或 `src` 字段。
-- 对内置 `cover.heroImage`/`content.image`：传入 `http(s)` URL 时会自动降级成占位块提示，不直接拉取远程图片。
+- 对内置 `cover.heroImage`/`cover.backgroundImage`/`content.image`：传入 `http(s)` URL 时会自动降级成占位块提示，不直接拉取远程图片。
+- 对内置图片字段可选 `fit: contain|cover|crop`（默认按页型约定）。
+- 对占位块可选 `placeholderLabel`、`placeholderTone`、`placeholderIcon`（也兼容简写 `label`/`tone`/`icon`）。
 - 对插件页型：`rich-content` 传入 URL 会显示提示文本，`freeform` 会报渲染警告。
 - 需要“正文自然流 + 插图”时优先用 `rich-content`；需要海报式、拼贴式、精确坐标布局时优先用 `freeform`。
 

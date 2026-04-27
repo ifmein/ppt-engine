@@ -99,6 +99,7 @@ slides:
 `cover` 和 `content` 内置支持视觉槽位字段：
 
 - `cover.heroImage`
+- `cover.backgroundImage`
 - `content.image`
 - `cards.items[].image`
 - `columns.items[].image`
@@ -109,6 +110,8 @@ slides:
 - 提供本地 `path/src` 时，渲染真实图片
 - 仅提供 `placeholder` 时，渲染文字占位块
 - 提供远程 `http(s)` URL 时，自动降级为占位块提示（不会直接拉取远程图片）
+- 可选 `fit: contain | cover | crop` 控制图片填充方式
+- 可选占位样式字段：`placeholderLabel`、`placeholderTone`、`placeholderIcon`
 
 `cards.items[].image` 和 `columns.items[].image` 同样支持 `path/placeholder`，规则一致；`columns` 中 `item.image` 与 `item.icon` 二选一，优先使用 `image`。
 
@@ -117,8 +120,14 @@ slides:
 ```yaml
 - type: cover
   title: "季度业务回顾"
+  backgroundImage:
+    path: "./assets/cover-bg.jpg"
+    fit: "cover"
   heroImage:
     placeholder: "建议使用一张团队围绕大屏讨论业务数据的横版照片。"
+    placeholderLabel: "HERO"
+    placeholderTone: "warning"
+    placeholderIcon: "⚠"
 
 - type: content
   title: "产品架构"

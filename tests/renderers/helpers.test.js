@@ -71,4 +71,43 @@ describe("addVisualSlot", () => {
     expect(calls.some((call) => call.kind === "image")).toBe(false);
     expect(calls.some((call) => call.kind === "text" && String(call.text).includes("Remote image URLs"))).toBe(true);
   });
+
+  it("passes fit sizing when contain is requested", () => {
+    const { slide, calls } = createSlideMock();
+
+    const result = addVisualSlot(
+      slide,
+      pres,
+      { path: "./assets/test.png", fit: "contain" },
+      { x: 1, y: 2, w: 3, h: 4 },
+      theme,
+      {}
+    );
+
+    expect(result).toBe("image");
+    expect(calls[0].opts.sizing).toEqual({ type: "contain", w: 3, h: 4 });
+  });
+
+  it("supports placeholder label/tone/icon customization", () => {
+    const { slide, calls } = createSlideMock();
+
+    const result = addVisualSlot(
+      slide,
+      pres,
+      {
+        placeholder: "需要品牌主视觉图",
+        placeholderLabel: "HERO",
+        placeholderTone: "warning",
+        placeholderIcon: "⚠",
+      },
+      { x: 1, y: 2, w: 3, h: 4 },
+      theme,
+      {}
+    );
+
+    expect(result).toBe("placeholder");
+    expect(calls.some((call) => call.kind === "text" && String(call.text).includes("⚠ HERO"))).toBe(true);
+    const frameCall = calls.find((call) => call.kind === "shape");
+    expect(frameCall.opts.line.color).toBe("F59E0B");
+  });
 });

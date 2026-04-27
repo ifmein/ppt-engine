@@ -11,8 +11,59 @@ function normalizeVisualBox(visual = {}, fallbackBox = {}) {
   };
 }
 
+function resolvePlaceholderToneStyle(tone, C) {
+  switch ((tone || "").toLowerCase()) {
+    case "info":
+      return {
+        fillColor: C.light,
+        lineColor: C.accent,
+        labelColor: C.accent,
+        textColor: C.dark,
+      };
+    case "success":
+      return {
+        fillColor: C.light,
+        lineColor: "16A34A",
+        labelColor: "15803D",
+        textColor: C.dark,
+      };
+    case "warning":
+      return {
+        fillColor: "FEF3C7",
+        lineColor: "F59E0B",
+        labelColor: "B45309",
+        textColor: "78350F",
+      };
+    case "danger":
+      return {
+        fillColor: "FEE2E2",
+        lineColor: "EF4444",
+        labelColor: "B91C1C",
+        textColor: "7F1D1D",
+      };
+    case "muted":
+      return {
+        fillColor: C.light,
+        lineColor: C.muted,
+        labelColor: C.gray,
+        textColor: C.dark,
+      };
+    default:
+      return {
+        fillColor: C.light,
+        lineColor: C.muted,
+        labelColor: C.gray,
+        textColor: C.dark,
+      };
+  }
+}
+
 function renderVisualPlaceholder(sl, pres, visual, box, C, font, opts = {}) {
-  const label = visual.placeholderLabel || opts.placeholderLabel || "IMAGE PLACEHOLDER";
+  const tone = visual.placeholderTone || visual.tone || opts.placeholderTone;
+  const toneStyle = resolvePlaceholderToneStyle(tone, C);
+  const label = visual.placeholderLabel || visual.label || opts.placeholderLabel || "IMAGE PLACEHOLDER";
+  const icon = visual.placeholderIcon || visual.icon || opts.placeholderIcon || "";
+  const labelText = icon ? `${icon} ${label}` : label;
   const description =
     (typeof visual.placeholder === "string" && visual.placeholder.trim()) || opts.fallbackText || "Image unavailable";
 
@@ -22,18 +73,18 @@ function renderVisualPlaceholder(sl, pres, visual, box, C, font, opts = {}) {
     w: box.w,
     h: box.h,
     rectRadius: 0.05,
-    fill: { color: opts.fillColor || C.light },
-    line: { color: opts.lineColor || C.muted, width: opts.lineWidth ?? 0.8 },
+    fill: { color: opts.fillColor || toneStyle.fillColor },
+    line: { color: opts.lineColor || toneStyle.lineColor, width: opts.lineWidth ?? 0.8 },
   });
 
-  sl.addText(label, {
+  sl.addText(labelText, {
     x: box.x + 0.16,
     y: box.y + 0.12,
     w: Math.max(0.4, box.w - 0.32),
     h: 0.22,
     fontSize: visual.placeholderLabelFontSize ?? 8,
     fontFace: font.body || "Arial",
-    color: opts.labelColor || C.gray,
+    color: opts.labelColor || toneStyle.labelColor,
     bold: true,
     align: "left",
     valign: "middle",
@@ -47,7 +98,7 @@ function renderVisualPlaceholder(sl, pres, visual, box, C, font, opts = {}) {
     h: Math.max(0.3, box.h - 0.56),
     fontSize: visual.placeholderFontSize ?? opts.fontSize ?? 10.5,
     fontFace: font.body || "Arial",
-    color: opts.textColor || C.dark,
+    color: opts.textColor || toneStyle.textColor,
     align: "left",
     valign: "mid",
     margin: 0,
@@ -62,11 +113,25 @@ function addVisualSlot(sl, pres, visual, fallbackBox, C, font = {}, opts = {}) {
 
   const box = normalizeVisualBox(visual, fallbackBox);
   const src = visual.path || visual.src;
+  const fitType = (visual.fit || opts.fit || "").toLowerCase();
+  const hasFitType = ["contain", "cover", "crop"].includes(fitType);
   const hasPlaceholder = typeof visual.placeholder === "string" && visual.placeholder.trim();
   const hasRemoteSrc = typeof src === "string" && /^https?:\/\//i.test(src);
 
   if (src && !hasRemoteSrc) {
-    sl.addImage({ path: src, x: box.x, y: box.y, w: box.w, h: box.h });
+    const imageOptions = { path: src, x: box.x, y: box.y, w: box.w, h: box.h };
+    if (hasFitType) {
+      imageOptions.sizing = {
+        type: fitType,
+        w: box.w,
+        h: box.h,
+      };
+      if (fitType === "crop") {
+        if (typeof visual.cropX === "number") imageOptions.sizing.x = visual.cropX;
+        if (typeof visual.cropY === "number") imageOptions.sizing.y = visual.cropY;
+      }
+    }
+    sl.addImage(imageOptions);
     return "image";
   }
 

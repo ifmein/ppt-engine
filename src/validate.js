@@ -42,6 +42,25 @@ function validateVisualField(slide, idx, fieldName, errors) {
       errors.push(`slides[${idx}]: ${fieldName}.${key} 必须是数值`);
     }
   }
+
+  if (value.fit !== undefined) {
+    if (typeof value.fit !== "string" || !["contain", "cover", "crop"].includes(value.fit)) {
+      errors.push(`slides[${idx}]: ${fieldName}.fit 仅支持 contain/cover/crop`);
+    }
+  }
+
+  if (value.cropX !== undefined && typeof value.cropX !== "number") {
+    errors.push(`slides[${idx}]: ${fieldName}.cropX 必须是数值`);
+  }
+  if (value.cropY !== undefined && typeof value.cropY !== "number") {
+    errors.push(`slides[${idx}]: ${fieldName}.cropY 必须是数值`);
+  }
+
+  for (const key of ["placeholderLabel", "placeholderTone", "placeholderIcon", "label", "tone", "icon"]) {
+    if (value[key] !== undefined && typeof value[key] !== "string") {
+      errors.push(`slides[${idx}]: ${fieldName}.${key} 必须是字符串`);
+    }
+  }
 }
 
 /**
@@ -109,6 +128,7 @@ function validate(doc, registeredTypes = [], _opts = {}) {
       }
 
       validateVisualField(slide, idx, "heroImage", errors);
+      validateVisualField(slide, idx, "backgroundImage", errors);
       validateVisualField(slide, idx, "image", errors);
     });
   }

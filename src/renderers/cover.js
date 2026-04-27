@@ -6,6 +6,26 @@ function render(pres, s, C, font) {
   const layout = s.layout?.cover || {};
   sl.background = { color: layout.backgroundColor || C.dark };
 
+  addVisualSlot(
+    sl,
+    pres,
+    s.backgroundImage,
+    {
+      x: layout.backgroundImageX ?? 0,
+      y: layout.backgroundImageY ?? 0,
+      w: layout.backgroundImageW ?? 10,
+      h: layout.backgroundImageH ?? 5.625,
+    },
+    C,
+    font,
+    {
+      fit: layout.backgroundImageFit || "cover",
+      placeholderLabel: "BACKGROUND IMAGE",
+      placeholderTone: "muted",
+      unsupportedText: "Remote background image URLs are not supported directly",
+    }
+  );
+
   // 右侧大尺寸半透明装饰圆（视觉层次）
   sl.addShape(pres.shapes.OVAL, {
     x: layout.decoX ?? 6.8,

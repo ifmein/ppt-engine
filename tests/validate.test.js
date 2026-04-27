@@ -96,4 +96,24 @@ describe("validate", () => {
     expect(valid).toBe(false);
     expect(errors.some((e) => e.includes("image.placeholder"))).toBe(true);
   });
+
+  it("cover.backgroundImage 支持 placeholder", () => {
+    const doc = {
+      meta: { title: "测试" },
+      slides: [{ type: "cover", title: "封面", backgroundImage: { placeholder: "背景图待补" } }],
+    };
+    const { valid, errors } = validate(doc, ALL_TYPES);
+    expect(valid).toBe(true);
+    expect(errors).toHaveLength(0);
+  });
+
+  it("image.fit 仅支持 contain/cover/crop", () => {
+    const doc = {
+      meta: { title: "测试" },
+      slides: [{ type: "content", title: "T", image: { path: "./a.png", fit: "stretch" } }],
+    };
+    const { valid, errors } = validate(doc, ALL_TYPES);
+    expect(valid).toBe(false);
+    expect(errors.some((e) => e.includes("image.fit"))).toBe(true);
+  });
 });
