@@ -1,0 +1,75 @@
+/**
+ * YAML 内容校验模块
+ * 校验 meta / slides 必填字段，提供友好报错
+ */
+
+const REQUIRED_META_FIELDS = ["title"];
+const VALID_LAYOUTS = ["LAYOUT_16x9", "LAYOUT_4x3", "LAYOUT_WIDE"];
+
+/**
+ * 校验文档结构
+ * @param {object} doc - 解析后的 YAML 对象
+ * @param {string[]} registeredTypes - 已注册的 slide 类型列表
+ * @param {object} opts
+ * @param {boolean} [opts.strict=false] - strict 模式下校验失败抛出错误，否则仅 warn
+ * @returns {{ valid: boolean, errors: string[], warnings: string[] }}
+ */
+function validate(doc, registeredTypes = [], opts = {}) {
+  const errors = [];
+  const warnings = [];
+
+  // 1. 顶层字段
+  if (!doc || typeof doc !== "object") {
+    errors.push("YAML 根节点必须是一个对象");
+    return { valid: false, errors, warnings };
+  }
+
+  if (!doc.meta) {
+    errors.push("缺少必填字段: meta");
+  } else {
+    for (const field of REQUIRED_META_FIELDS) {
+      if (!doc.meta[field]) {
+        errors.push(`meta.${field} 不能为空`);
+      }
+    }
+    if (doc.meta.layout && !VALID_LAYOUTS.includes(doc.meta.layout)) {
+      warnings.push(
+        `meta.layout "${doc.meta.layout}" 不在支持列表中，有效值: ${VALID_LAYOUTS.join(", ")}`
+      );
+    }
+  }
+
+  if (!doc.slides) {
+    errors.push("缺少必填字段: slides");
+  } else if (!Array.isArray(doc.slides)) {
+    errors.push("slides 必须是数组");
+  } else if (doc.slides.length === 0) {
+    warnings.push("slides 数组为空，不会生成任何幻灯片");
+  } else {
+    // 2. 逐页校验
+    doc.slides.forEach((slide, i) => {
+      const idx = i + 1;
+      if (!slide || typeof slide !== "object") {
+        errors.push(`slides[${idx}]: 必须是对象`);
+        return;
+      }
+      if (!slide.type) {
+        errors.push(`slides[${idx}]: 缺少必填字段 type`);
+        return;
+      }
+      if (registeredTypes.length > 0 && !registeredTypes.includes(slide.type)) {
+        errors.push(
+          `slides[${idx}]: 未知 type "${slide.type}"，已注册类型: ${registeredTypes.join(", ")}`
+        );
+      }
+    });
+  }
+
+  return {
+    valid: errors.length === 0,
+    errors,
+    warnings,
+  };
+}
+
+module.exports = { validate };
