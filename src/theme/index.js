@@ -13,34 +13,61 @@ import { PALETTES } from "./palettes.js";
 const DEFAULT_PRESET = "midnight-executive";
 
 /**
+ * 将 hex 颜色按比例与 white/black 混合，返回新 hex
+ * @param {string} hex - 6 位 hex 颜色（不带 #）
+ * @param {number} amount - -100..100，正值混白（提亮），负值混黑（加深）
+ */
+function blendHex(hex, amount) {
+  if (!hex || hex.length !== 6) return hex || "FFFFFF";
+  const clamp = Math.max(-100, Math.min(100, amount));
+  const r = parseInt(hex.slice(0, 2), 16);
+  const g = parseInt(hex.slice(2, 4), 16);
+  const b = parseInt(hex.slice(4, 6), 16);
+  const mix = clamp > 0 ? 255 : 0;
+  const ratio = Math.abs(clamp) / 100;
+  const blend = (c) => Math.round(c + (mix - c) * ratio);
+  return [blend(r), blend(g), blend(b)]
+    .map((v) => Math.max(0, Math.min(255, v)).toString(16).padStart(2, "0").toUpperCase())
+    .join("");
+}
+
+function deriveColors(base) {
+  return {
+    ...base,
+    primaryLight: base.primaryLight || blendHex(base.primary, 75),
+    accentLight: base.accentLight || blendHex(base.accent, 70),
+    darkBright: base.darkBright || blendHex(base.dark, 20),
+    shadowColor: base.shadowColor || "000000",
+  };
+}
+
+/**
  * 解析 YAML 中的 theme 配置，返回完整颜色对象
  * @param {object|undefined} theme - YAML theme 节点
  * @param {string} [baseDir] - 项目根目录，用于加载外部主题文件
  * @returns {object} 完整配色对象
  */
 function resolveTheme(theme, baseDir = process.cwd()) {
-  if (!theme) return { ...PALETTES[DEFAULT_PRESET] };
+  let result;
 
-  // 1. 尝试从外部 themes/ 目录加载
-  if (theme.preset) {
+  if (!theme) {
+    result = { ...PALETTES[DEFAULT_PRESET] };
+  } else if (theme.preset) {
+    // 1. 尝试从外部 themes/ 目录加载
     const externalPath = resolve(baseDir, "themes", `${theme.preset}.yaml`);
     if (existsSync(externalPath)) {
-      const base = load(readFileSync(externalPath, "utf-8")) || {};
-      if (theme.colors) Object.assign(base, theme.colors);
-      return base;
+      result = load(readFileSync(externalPath, "utf-8")) || {};
+      if (theme.colors) Object.assign(result, theme.colors);
+    } else if (PALETTES[theme.preset]) {
+      // 2. 内置 preset
+      result = { ...PALETTES[theme.preset] };
+      if (theme.colors) Object.assign(result, theme.colors);
+    } else {
+      result = { ...PALETTES[DEFAULT_PRESET] };
     }
-
-    // 2. 内置 preset
-    if (PALETTES[theme.preset]) {
-      const base = { ...PALETTES[theme.preset] };
-      if (theme.colors) Object.assign(base, theme.colors);
-      return base;
-    }
-  }
-
-  // 3. 全手写配色
-  if (theme.colors) {
-    return {
+  } else if (theme.colors) {
+    // 3. 全手写配色，缺失字段继承默认
+    result = {
       primary: theme.colors.primary || PALETTES[DEFAULT_PRESET].primary,
       secondary: theme.colors.secondary || PALETTES[DEFAULT_PRESET].secondary,
       accent: theme.colors.accent || PALETTES[DEFAULT_PRESET].accent,
@@ -50,9 +77,11 @@ function resolveTheme(theme, baseDir = process.cwd()) {
       light: theme.colors.light || PALETTES[DEFAULT_PRESET].light,
       muted: theme.colors.muted || PALETTES[DEFAULT_PRESET].muted,
     };
+  } else {
+    result = { ...PALETTES[DEFAULT_PRESET] };
   }
 
-  return { ...PALETTES[DEFAULT_PRESET] };
+  return deriveColors(result);
 }
 
 /**

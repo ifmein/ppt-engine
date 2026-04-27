@@ -9,11 +9,11 @@ function render(pres, s, C, font) {
 
   const layout = s.layout?.cards || {};
   const cols = s.columns || 2;
-  const gapX = layout.gapX ?? 0.4;
+  const gapX = layout.gapX ?? 0.45;
   const startX = layout.startX ?? 0.5;
-  const startY = layout.startY ?? (s.hideMeta ? 0.6 : 1.7);
-  const rowGap = layout.rowGap ?? 0.3;
-  const cardH = layout.cardH ?? 1.5;
+  const startY = layout.startY ?? (s.hideMeta ? 0.6 : 1.65);
+  const rowGap = layout.rowGap ?? 0.35;
+  const cardH = layout.cardH ?? 1.55;
   const rowStep = cardH + rowGap;
   const cardW = layout.cardW ?? (9 - (cols - 1) * gapX) / cols;
 
@@ -23,30 +23,33 @@ function render(pres, s, C, font) {
     const x = startX + col * (cardW + gapX);
     const y = startY + row * rowStep;
 
-    sl.addShape(pres.shapes.RECTANGLE, {
+    // 卡片主体
+    sl.addShape(pres.shapes.ROUNDED_RECTANGLE, {
       x,
       y,
       w: cardW,
       h: cardH,
+      rectRadius: 0.08,
       fill: { color: i % 2 === 0 ? C.light : C.white },
-      line: { color: C.muted, width: 1 },
-      shadow: { type: "outer", blur: 4, offset: 1, angle: 135, opacity: 0.06 },
+      line: { color: C.muted, width: 0.6 },
+      shadow: { type: "outer", color: C.shadowColor, blur: 6, offset: 2, angle: 135, opacity: 0.08 },
     });
 
-    // 标签
+    // 标签 — 圆角矩形
     if (item.tag) {
       const tc = item.tag_color || C.accent;
-      sl.addShape(pres.shapes.RECTANGLE, {
+      sl.addShape(pres.shapes.ROUNDED_RECTANGLE, {
         x: x + 0.2,
-        y: y + 0.2,
-        w: 0.6,
+        y: y + 0.22,
+        w: 0.55,
         h: 0.3,
+        rectRadius: 0.06,
         fill: { color: tc },
       });
       sl.addText(item.tag, {
         x: x + 0.2,
-        y: y + 0.2,
-        w: 0.6,
+        y: y + 0.22,
+        w: 0.55,
         h: 0.3,
         fontSize: layout.tagFontSize ?? 10,
         fontFace: font.title || "Arial",
@@ -57,9 +60,9 @@ function render(pres, s, C, font) {
       });
 
       sl.addText(item.title, {
-        x: x + 1.0,
-        y: y + 0.15,
-        w: cardW - 1.2,
+        x: x + 0.95,
+        y: y + 0.16,
+        w: cardW - 1.15,
         h: 0.4,
         fontSize: layout.titleFontSize ?? 15,
         fontFace: font.title || "Arial",
@@ -70,9 +73,9 @@ function render(pres, s, C, font) {
       });
     } else {
       sl.addText(item.title, {
-        x: x + 0.2,
+        x: x + 0.25,
         y: y + 0.2,
-        w: cardW - 0.4,
+        w: cardW - 0.5,
         h: 0.4,
         fontSize: layout.titleFontSize ?? 15,
         fontFace: font.title || "Arial",
@@ -85,10 +88,10 @@ function render(pres, s, C, font) {
 
     if (item.desc) {
       sl.addText(item.desc, {
-        x: x + 0.2,
+        x: x + 0.25,
         y: y + 0.7,
-        w: cardW - 0.4,
-        h: 0.6,
+        w: cardW - 0.5,
+        h: 0.55,
         fontSize: layout.descFontSize ?? 11,
         fontFace: font.body || "Arial",
         color: C.gray,
@@ -99,10 +102,10 @@ function render(pres, s, C, font) {
 
     if (item.result) {
       sl.addText(item.result, {
-        x: x + 0.2,
-        y: y + 0.6,
-        w: cardW - 0.4,
-        h: 0.3,
+        x: x + 0.25,
+        y: y + cardH - 0.5,
+        w: cardW - 0.5,
+        h: 0.28,
         fontSize: layout.resultFontSize ?? 13,
         fontFace: font.body || "Arial",
         color: C.accent,

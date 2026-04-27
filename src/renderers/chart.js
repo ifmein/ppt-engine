@@ -11,11 +11,10 @@ function render(pres, s, C, font) {
   const textLayout = layout.text || {};
   const chartArea = layout.area || {};
   const sidebarLayout = layout.sidebar || {};
-  const defaultTextY = s.hideMeta ? 0.8 : 1.5;
+  const defaultTextY = s.hideMeta ? 0.8 : 1.55;
 
   const chart = s.chart;
   if (!chart || !chart.labels || chart.labels.length === 0 || !chart.series || chart.series.length === 0) {
-    // 降级为文本展示
     const items = s.items || [];
     if (items.length > 0) {
       sl.addText(items.join("\n"), {
@@ -60,58 +59,76 @@ function render(pres, s, C, font) {
   }));
 
   const hasSidebar = s.sidebar && s.sidebar.show;
-  const chartW = hasSidebar ? (chartArea.withSidebarW ?? 5.6) : (chartArea.w ?? 9);
-  const chartColors = [C.primary, C.accent, C.gray, ...chart.series.slice(3).map(() => C.muted)];
+  const chartW = hasSidebar ? (chartArea.withSidebarW ?? 5.8) : (chartArea.w ?? 9.2);
+
+  // 图表色板
+  const chartPalette = [
+    C.primary,
+    C.accent,
+    "10B981",
+    "F59E0B",
+    "EF4444",
+    "8B5CF6",
+  ];
+
+  const chartColors = chart.series.map((_, i) => chartPalette[i % chartPalette.length]);
 
   const chartOpts = {
-    x: chartArea.x ?? 0.5,
-    y: chartArea.y ?? (s.hideMeta ? 0.8 : 1.5),
+    x: chartArea.x ?? 0.4,
+    y: chartArea.y ?? (s.hideMeta ? 0.8 : 1.55),
     w: chartW,
     h: chartArea.h ?? 3.8,
     chartColors,
     showTitle: false,
     showLegend: true,
-    legendPos: "b",
+    legendPos: hasSidebar ? "b" : "r",
+    legendFontSize: 10,
     catAxisLabelColor: C.gray,
+    catAxisLabelFontSize: 10,
     valAxisLabelColor: C.gray,
-    valGridLine: { color: C.muted, size: 0.5 },
+    valAxisLabelFontSize: 9,
+    valGridLine: { color: C.muted, size: 0.4, style: "dash" },
     catGridLine: { style: "none" },
     showValue: true,
     dataLabelPosition: "outEnd",
     dataLabelColor: C.dark,
+    dataLabelFontSize: 9,
     chartArea: { fill: { color: C.white } },
   };
 
   if (chart.type === "bar") {
     chartOpts.barDir = chart.direction || "col";
     chartOpts.barGrouping = "clustered";
+    chartOpts.barGapWidthPct = 80;
   }
   if (chart.type === "line") {
     chartOpts.lineSize = 3;
+    chartOpts.lineSmooth = true;
   }
 
   sl.addChart(chartType, chartData, chartOpts);
 
   // 侧边栏
   if (hasSidebar) {
-    const sx = sidebarLayout.x ?? 6.8;
+    const sx = sidebarLayout.x ?? 6.9;
     const sy = sidebarLayout.y ?? chartOpts.y;
-    const sw = sidebarLayout.w ?? 2.7;
+    const sw = sidebarLayout.w ?? 2.6;
     const sh = sidebarLayout.h ?? chartOpts.h;
 
-    sl.addShape(pres.shapes.RECTANGLE, {
+    sl.addShape(pres.shapes.ROUNDED_RECTANGLE, {
       x: sx,
       y: sy,
       w: sw,
       h: sh,
-      fill: { color: C.light },
+      rectRadius: 0.08,
+      fill: { color: C.primaryLight },
     });
     sl.addText(s.sidebar.label, {
       x: sx,
-      y: sy + 0.2,
+      y: sy + 0.25,
       w: sw,
-      h: 0.5,
-      fontSize: 14,
+      h: 0.45,
+      fontSize: 13,
       fontFace: font.title || "Arial",
       color: C.primary,
       bold: true,
@@ -121,8 +138,8 @@ function render(pres, s, C, font) {
       x: sx,
       y: sy + 0.8,
       w: sw,
-      h: 0.8,
-      fontSize: 36,
+      h: 0.9,
+      fontSize: 38,
       fontFace: font.title || "Arial",
       color: C.accent,
       bold: true,
@@ -131,10 +148,10 @@ function render(pres, s, C, font) {
     });
     if (s.sidebar.desc) {
       sl.addText(s.sidebar.desc, {
-        x: sx,
-        y: sy + 1.7,
-        w: sw,
-        h: 0.8,
+        x: sx + 0.15,
+        y: sy + 1.8,
+        w: sw - 0.3,
+        h: 0.7,
         fontSize: 11,
         fontFace: font.body || "Arial",
         color: C.gray,
