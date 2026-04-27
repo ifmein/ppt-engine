@@ -7,18 +7,21 @@ function render(pres, s, C, font) {
 
   addSlideMeta(sl, pres, s, C, font);
 
+  const layout = s.layout?.table || {};
+  const text = layout.text || {};
+
   const headerOpts = {
     fill: { color: C.primary },
     color: C.white,
     bold: true,
-    fontSize: 12,
+    fontSize: text.headerFontSize ?? 12,
     fontFace: font.title || "Arial",
     align: "center",
     valign: "middle",
   };
 
   const cellOpts = {
-    fontSize: 11,
+    fontSize: text.cellFontSize ?? 11,
     fontFace: font.body || "Arial",
     color: "333333",
     align: "center",
@@ -45,7 +48,7 @@ function render(pres, s, C, font) {
   });
 
   // 合计行
-  let allRows = [headerRow, ...dataRows];
+  const allRows = [headerRow, ...dataRows];
   if (s.footer) {
     const footerRow = s.footer.map((cell, j) => ({
       text: String(cell),
@@ -61,16 +64,21 @@ function render(pres, s, C, font) {
   }
 
   const totalCols = (s.headers || []).length || 4;
-  const tableW = 8.4;
+  const tableW = layout.w ?? 8.4;
   const defaultColW = tableW / totalCols;
   const colW = s.col_widths ? s.col_widths : Array(totalCols).fill(defaultColW);
+  const rowH = [
+    layout.headerRowH ?? 0.45,
+    ...Array(dataRows.length).fill(layout.dataRowH ?? 0.45),
+    ...(s.footer ? [layout.footerRowH ?? 0.5] : []),
+  ];
 
   sl.addTable(allRows, {
-    x: 0.8,
-    y: 1.8,
+    x: layout.x ?? 0.8,
+    y: layout.y ?? (s.hideMeta ? 0.8 : 1.8),
     w: tableW,
     colW,
-    rowH: [0.45, ...Array(dataRows.length).fill(0.45), ...(s.footer ? [0.5] : [])],
+    rowH,
     border: { pt: 0.5, color: C.muted },
   });
 }

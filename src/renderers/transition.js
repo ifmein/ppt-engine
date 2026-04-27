@@ -1,24 +1,25 @@
 /** 转场页渲染器（大幅背景色 + 章节标题） */
 function render(pres, s, C, font) {
   const sl = pres.addSlide();
-  sl.background = { color: C.primary };
+  const layout = s.layout?.transition || {};
+  sl.background = { color: layout.backgroundColor || C.primary };
 
   sl.addShape(pres.shapes.RECTANGLE, {
-    x: 0,
-    y: 0,
-    w: 10,
-    h: 0.06,
+    x: layout.lineX ?? 0,
+    y: layout.lineY ?? 0,
+    w: layout.lineW ?? 10,
+    h: layout.lineH ?? 0.06,
     fill: { color: "FFFFFF", transparency: 30 },
   });
 
   const num = s._num || "";
   if (num) {
     sl.addText(num, {
-      x: 0.5,
-      y: 0.3,
-      w: 1,
-      h: 0.6,
-      fontSize: 14,
+      x: layout.numX ?? 0.5,
+      y: layout.numY ?? 0.3,
+      w: layout.numW ?? 1,
+      h: layout.numH ?? 0.6,
+      fontSize: layout.numFontSize ?? 14,
       fontFace: font.title || "Arial",
       color: C.white,
       bold: true,
@@ -28,39 +29,39 @@ function render(pres, s, C, font) {
   }
 
   sl.addText(s.title, {
-    x: 1,
-    y: 1.8,
-    w: 8,
-    h: 1.5,
-    fontSize: 36,
+    x: layout.titleX ?? 1,
+    y: layout.titleY ?? 1.8,
+    w: layout.titleW ?? 8,
+    h: layout.titleH ?? 1.5,
+    fontSize: layout.titleFontSize ?? 36,
     fontFace: font.title || "Arial",
-    color: C.white,
-    bold: true,
-    align: "center",
-    valign: "middle",
+    color: layout.titleColor || C.white,
+    bold: layout.titleBold ?? true,
+    align: layout.titleAlign || "center",
+    valign: layout.titleValign || "middle",
   });
 
   if (s.subtitle) {
     sl.addText(s.subtitle, {
-      x: 1,
-      y: 3.3,
-      w: 8,
-      h: 0.6,
-      fontSize: 16,
+      x: layout.subtitleX ?? 1,
+      y: layout.subtitleY ?? 3.3,
+      w: layout.subtitleW ?? 8,
+      h: layout.subtitleH ?? 0.6,
+      fontSize: layout.subtitleFontSize ?? 16,
       fontFace: font.body || "Arial",
-      color: C.secondary,
-      align: "center",
-      valign: "middle",
+      color: layout.subtitleColor || C.secondary,
+      align: layout.subtitleAlign || "center",
+      valign: layout.subtitleValign || "middle",
     });
   }
 
   if (s.items && s.items.length > 0) {
     sl.addText(s.items.join("\n"), {
-      x: 2,
-      y: 4.0,
-      w: 6,
-      h: 1.0,
-      fontSize: 14,
+      x: layout.itemsX ?? 2,
+      y: layout.itemsY ?? 4.0,
+      w: layout.itemsW ?? 6,
+      h: layout.itemsH ?? 1.0,
+      fontSize: layout.itemsFontSize ?? 14,
       fontFace: font.body || "Arial",
       color: "FFFFFF",
       align: "center",

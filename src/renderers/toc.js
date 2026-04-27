@@ -7,22 +7,28 @@ function render(pres, s, C, font) {
 
   addSlideMeta(sl, pres, s, C, font);
 
+  const layout = s.layout?.toc || {};
+  const startX = layout.startX ?? 1.2;
+  const startY = layout.startY ?? (s.hideMeta ? 0.8 : 1.8);
+  const rowStep = layout.rowStep ?? 1.0;
+  const markerSize = layout.markerSize ?? 0.5;
+
   (s.items || []).forEach((item, i) => {
-    const yBase = 1.8 + i * 1.0;
+    const yBase = startY + i * rowStep;
 
     sl.addShape(pres.shapes.OVAL, {
-      x: 1.2,
+      x: startX,
       y: yBase,
-      w: 0.5,
-      h: 0.5,
+      w: markerSize,
+      h: markerSize,
       fill: { color: C.primary },
     });
     sl.addText(item.num, {
-      x: 1.2,
+      x: startX,
       y: yBase,
-      w: 0.5,
-      h: 0.5,
-      fontSize: 14,
+      w: markerSize,
+      h: markerSize,
+      fontSize: layout.numFontSize ?? 14,
       fontFace: font.title || "Arial",
       color: C.white,
       bold: true,
@@ -31,11 +37,11 @@ function render(pres, s, C, font) {
     });
 
     sl.addText(item.title, {
-      x: 2.0,
+      x: layout.titleX ?? startX + markerSize + 0.3,
       y: yBase - 0.05,
-      w: 5,
+      w: layout.titleW ?? 5,
       h: 0.3,
-      fontSize: 16,
+      fontSize: layout.titleFontSize ?? 16,
       fontFace: font.title || "Arial",
       color: C.primary,
       bold: true,
@@ -44,11 +50,11 @@ function render(pres, s, C, font) {
     });
     if (item.desc) {
       sl.addText(item.desc, {
-        x: 2.0,
+        x: layout.descX ?? startX + markerSize + 0.3,
         y: yBase + 0.25,
-        w: 5,
+        w: layout.descW ?? 5,
         h: 0.25,
-        fontSize: 11,
+        fontSize: layout.descFontSize ?? 11,
         fontFace: font.body || "Arial",
         color: C.gray,
         align: "left",

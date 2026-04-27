@@ -10,17 +10,20 @@ function render(pres, s, C, font) {
   const items = s.items || [];
   if (items.length === 0) return;
 
+  const box = s.layout?.content || {};
+  const defaultY = s.hideMeta ? 0.6 : 1.5;
+
   sl.addText(items.join("\n"), {
-    x: 1.2,
-    y: 1.5,
-    w: 7.5,
-    h: 3.5,
-    fontSize: 14,
+    x: box.x ?? 1.2,
+    y: box.y ?? defaultY,
+    w: box.w ?? 7.5,
+    h: box.h ?? 3.5,
+    fontSize: box.fontSize ?? 14,
     fontFace: font.body || "Arial",
-    color: C.dark,
-    align: "left",
-    valign: "top",
-    lineSpacingMultiple: 1.5,
+    color: box.color || C.dark,
+    align: box.align || "left",
+    valign: box.valign || "top",
+    lineSpacingMultiple: box.lineSpacingMultiple ?? 1.5,
   });
 }
 

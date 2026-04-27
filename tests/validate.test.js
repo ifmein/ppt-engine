@@ -1,19 +1,7 @@
 import { describe, it, expect } from "bun:test";
 import { validate } from "../src/validate.js";
 
-const ALL_TYPES = [
-  "cover",
-  "toc",
-  "kpi",
-  "chart",
-  "cards",
-  "table",
-  "columns",
-  "transition",
-  "timeline",
-  "content",
-  "ending",
-];
+const ALL_TYPES = ["cover", "toc", "kpi", "chart", "cards", "table", "columns", "transition", "timeline", "content", "ending"];
 
 describe("validate", () => {
   it("有效文档通过校验", () => {
@@ -51,5 +39,25 @@ describe("validate", () => {
     const { valid, warnings } = validate(doc, ALL_TYPES);
     expect(valid).toBe(true);
     expect(warnings.some((w) => w.includes("空"))).toBe(true);
+  });
+
+  it("hideMeta 必须是布尔值", () => {
+    const doc = {
+      meta: { title: "测试" },
+      slides: [{ type: "content", title: "T", hideMeta: "yes" }],
+    };
+    const { valid, errors } = validate(doc, ALL_TYPES);
+    expect(valid).toBe(false);
+    expect(errors.some((e) => e.includes("hideMeta"))).toBe(true);
+  });
+
+  it("layout 必须是对象", () => {
+    const doc = {
+      meta: { title: "测试" },
+      slides: [{ type: "content", title: "T", layout: "invalid" }],
+    };
+    const { valid, errors } = validate(doc, ALL_TYPES);
+    expect(valid).toBe(false);
+    expect(errors.some((e) => e.includes("layout"))).toBe(true);
   });
 });

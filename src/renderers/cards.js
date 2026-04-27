@@ -7,20 +7,27 @@ function render(pres, s, C, font) {
 
   addSlideMeta(sl, pres, s, C, font);
 
+  const layout = s.layout?.cards || {};
   const cols = s.columns || 2;
-  const cardW = (9 - (cols - 1) * 0.4) / cols;
+  const gapX = layout.gapX ?? 0.4;
+  const startX = layout.startX ?? 0.5;
+  const startY = layout.startY ?? (s.hideMeta ? 0.6 : 1.7);
+  const rowGap = layout.rowGap ?? 0.3;
+  const cardH = layout.cardH ?? 1.5;
+  const rowStep = cardH + rowGap;
+  const cardW = layout.cardW ?? (9 - (cols - 1) * gapX) / cols;
 
   (s.items || []).forEach((item, i) => {
     const col = i % cols;
     const row = Math.floor(i / cols);
-    const x = 0.5 + col * (cardW + 0.4);
-    const y = 1.7 + row * 1.8;
+    const x = startX + col * (cardW + gapX);
+    const y = startY + row * rowStep;
 
     sl.addShape(pres.shapes.RECTANGLE, {
       x,
       y,
       w: cardW,
-      h: 1.5,
+      h: cardH,
       fill: { color: i % 2 === 0 ? C.light : C.white },
       line: { color: C.muted, width: 1 },
       shadow: { type: "outer", blur: 4, offset: 1, angle: 135, opacity: 0.06 },
@@ -41,7 +48,7 @@ function render(pres, s, C, font) {
         y: y + 0.2,
         w: 0.6,
         h: 0.3,
-        fontSize: 10,
+        fontSize: layout.tagFontSize ?? 10,
         fontFace: font.title || "Arial",
         color: C.white,
         bold: true,
@@ -54,7 +61,7 @@ function render(pres, s, C, font) {
         y: y + 0.15,
         w: cardW - 1.2,
         h: 0.4,
-        fontSize: 15,
+        fontSize: layout.titleFontSize ?? 15,
         fontFace: font.title || "Arial",
         color: C.primary,
         bold: true,
@@ -67,7 +74,7 @@ function render(pres, s, C, font) {
         y: y + 0.2,
         w: cardW - 0.4,
         h: 0.4,
-        fontSize: 15,
+        fontSize: layout.titleFontSize ?? 15,
         fontFace: font.title || "Arial",
         color: C.primary,
         bold: true,
@@ -82,7 +89,7 @@ function render(pres, s, C, font) {
         y: y + 0.7,
         w: cardW - 0.4,
         h: 0.6,
-        fontSize: 11,
+        fontSize: layout.descFontSize ?? 11,
         fontFace: font.body || "Arial",
         color: C.gray,
         align: "left",
@@ -96,7 +103,7 @@ function render(pres, s, C, font) {
         y: y + 0.6,
         w: cardW - 0.4,
         h: 0.3,
-        fontSize: 13,
+        fontSize: layout.resultFontSize ?? 13,
         fontFace: font.body || "Arial",
         color: C.accent,
         align: "left",

@@ -38,6 +38,13 @@ slides:
 
   - type: content
     title: "章节标题"
+    hideMeta: false # 可选：true 时跳过模板头部
+    layout: # 可选：各 renderer 的布局参数
+      content:
+        x: 1.0
+        y: 1.6
+        w: 8.0
+        h: 3.2
     items:
       - "要点一"
       - "要点二"
@@ -47,20 +54,45 @@ slides:
 
 ## Slide 类型
 
-| 类型         | 说明                                           |
-| ------------ | ---------------------------------------------- |
-| `cover`      | 封面页，深色背景 + 大标题                      |
-| `toc`        | 目录页，编号圆圈 + 章节列表                    |
-| `kpi`        | KPI 指标卡片，支持多列                         |
-| `chart`      | 图表页（bar / line / pie），无数据时降级为文本 |
-| `cards`      | 卡片列表，支持标签和自定义颜色                 |
-| `table`      | 数据表格，斑马纹 + 可选合计行                  |
-| `columns`    | 多列内容，支持 emoji 图标                      |
-| `transition` | 转场页，全色背景 + 章节标题                    |
-| `timeline`   | 水平时间轴，节点圆圈 + 标签                    |
-| `content`    | 通用内容页，左对齐文本列表                     |
-| `ending`     | 尾页，深色背景 + 联系方式                      |
-| `quote`      | 引言页（插件），大字引用 + 来源                |
+| 类型           | 说明                                           |
+| -------------- | ---------------------------------------------- |
+| `cover`        | 封面页，深色背景 + 大标题                      |
+| `toc`          | 目录页，编号圆圈 + 章节列表                    |
+| `kpi`          | KPI 指标卡片，支持多列                         |
+| `chart`        | 图表页（bar / line / pie），无数据时降级为文本 |
+| `cards`        | 卡片列表，支持标签和自定义颜色                 |
+| `table`        | 数据表格，斑马纹 + 可选合计行                  |
+| `columns`      | 多列内容，支持 emoji 图标                      |
+| `transition`   | 转场页，全色背景 + 章节标题                    |
+| `timeline`     | 水平时间轴，节点圆圈 + 标签                    |
+| `content`      | 通用内容页，左对齐文本列表                     |
+| `ending`       | 尾页，深色背景 + 联系方式                      |
+| `quote`        | 引言页（插件），大字引用 + 来源                |
+| `rich-content` | 富文本页（插件），支持标题/段落/列表/代码块    |
+| `freeform`     | 自由布局页（插件），按 blocks 绝对坐标绘制     |
+
+## 排版扩展
+
+- `hideMeta: true`：跳过 `addSlideMeta` 模板头（顶部线 + 标题 + 副标题）。
+- `layout`：每个 slide 可传布局参数覆盖默认坐标/字号。
+- `addSlideMeta` 也支持 `layout.meta` 或 `layout.header` 覆盖标题区样式。
+
+示例：
+
+```yaml
+- type: content
+  title: "自定义排版"
+  hideMeta: true
+  layout:
+    content:
+      x: 0.7
+      y: 0.6
+      w: 8.6
+      h: 4.4
+      fontSize: 16
+  items:
+    - "这一页完全不使用模板头部"
+```
 
 ## 内置主题
 

@@ -7,19 +7,22 @@ function render(pres, s, C, font) {
 
   addSlideMeta(sl, pres, s, C, font);
 
+  const layout = s.layout?.kpi || {};
   const cols = s.columns || 4;
-  const cardW = (9 - (cols - 1) * 0.3) / cols;
-  const startX = (10 - (cardW * cols + 0.3 * (cols - 1))) / 2;
+  const gapX = layout.gapX ?? 0.3;
+  const cardW = layout.cardW ?? (9 - (cols - 1) * gapX) / cols;
+  const startX = layout.startX ?? (10 - (cardW * cols + gapX * (cols - 1))) / 2;
+  const yBase = layout.yBase ?? (s.hideMeta ? 0.9 : 2.0);
+  const cardH = layout.cardH ?? 2.5;
 
   (s.items || []).forEach((item, i) => {
-    const x = startX + i * (cardW + 0.3);
-    const yBase = 2.0;
+    const x = startX + i * (cardW + gapX);
 
     sl.addShape(pres.shapes.RECTANGLE, {
       x,
       y: yBase,
       w: cardW,
-      h: 2.5,
+      h: cardH,
       fill: { color: C.light },
       shadow: { type: "outer", color: "000000", blur: 6, offset: 2, angle: 135, opacity: 0.08 },
     });
@@ -37,7 +40,7 @@ function render(pres, s, C, font) {
       y: yBase + 0.4,
       w: cardW,
       h: 0.8,
-      fontSize: 28,
+      fontSize: layout.valueFontSize ?? 28,
       fontFace: font.title || "Arial",
       color: C.primary,
       bold: true,
@@ -50,7 +53,7 @@ function render(pres, s, C, font) {
       y: yBase + 1.3,
       w: cardW,
       h: 0.4,
-      fontSize: 13,
+      fontSize: layout.labelFontSize ?? 13,
       fontFace: font.title || "Arial",
       color: C.primary,
       bold: true,
@@ -64,7 +67,7 @@ function render(pres, s, C, font) {
         y: yBase + 1.7,
         w: cardW,
         h: 0.3,
-        fontSize: 10,
+        fontSize: layout.unitFontSize ?? 10,
         fontFace: font.body || "Arial",
         color: C.gray,
         align: "center",

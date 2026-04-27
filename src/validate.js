@@ -14,7 +14,7 @@ const VALID_LAYOUTS = ["LAYOUT_16x9", "LAYOUT_4x3", "LAYOUT_WIDE"];
  * @param {boolean} [opts.strict=false] - strict 模式下校验失败抛出错误，否则仅 warn
  * @returns {{ valid: boolean, errors: string[], warnings: string[] }}
  */
-function validate(doc, registeredTypes = [], opts = {}) {
+function validate(doc, registeredTypes = [], _opts = {}) {
   const errors = [];
   const warnings = [];
 
@@ -57,6 +57,17 @@ function validate(doc, registeredTypes = [], opts = {}) {
       }
       if (registeredTypes.length > 0 && !registeredTypes.includes(slide.type)) {
         errors.push(`slides[${idx}]: 未知 type "${slide.type}"，已注册类型: ${registeredTypes.join(", ")}`);
+      }
+
+      if (slide.hideMeta !== undefined && typeof slide.hideMeta !== "boolean") {
+        errors.push(`slides[${idx}]: hideMeta 必须是布尔值`);
+      }
+
+      if (
+        slide.layout !== undefined &&
+        (typeof slide.layout !== "object" || slide.layout === null || Array.isArray(slide.layout))
+      ) {
+        errors.push(`slides[${idx}]: layout 必须是对象`);
       }
     });
   }

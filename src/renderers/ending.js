@@ -1,61 +1,62 @@
 /** 尾页渲染器 */
 function render(pres, s, C, font) {
   const sl = pres.addSlide();
-  sl.background = { color: C.dark };
+  const layout = s.layout?.ending || {};
+  sl.background = { color: layout.backgroundColor || C.dark };
 
   sl.addShape(pres.shapes.RECTANGLE, {
-    x: 0,
-    y: 0,
-    w: 10,
-    h: 0.06,
-    fill: { color: C.accent },
+    x: layout.lineX ?? 0,
+    y: layout.lineY ?? 0,
+    w: layout.lineW ?? 10,
+    h: layout.lineH ?? 0.06,
+    fill: { color: layout.lineColor || C.accent },
   });
 
   sl.addText(s.title, {
-    x: 1,
-    y: 1.5,
-    w: 8,
-    h: 1.5,
-    fontSize: 44,
+    x: layout.titleX ?? 1,
+    y: layout.titleY ?? 1.5,
+    w: layout.titleW ?? 8,
+    h: layout.titleH ?? 1.5,
+    fontSize: layout.titleFontSize ?? 44,
     fontFace: font.title || "Arial",
-    color: C.white,
-    bold: true,
-    align: "center",
-    valign: "middle",
+    color: layout.titleColor || C.white,
+    bold: layout.titleBold ?? true,
+    align: layout.titleAlign || "center",
+    valign: layout.titleValign || "middle",
   });
 
   if (s.subtitle) {
     sl.addText(s.subtitle, {
-      x: 1,
-      y: 3.0,
-      w: 8,
-      h: 0.8,
-      fontSize: 16,
+      x: layout.subtitleX ?? 1,
+      y: layout.subtitleY ?? 3.0,
+      w: layout.subtitleW ?? 8,
+      h: layout.subtitleH ?? 0.8,
+      fontSize: layout.subtitleFontSize ?? 16,
       fontFace: font.body || "Arial",
-      color: C.secondary,
-      align: "center",
-      valign: "middle",
+      color: layout.subtitleColor || C.secondary,
+      align: layout.subtitleAlign || "center",
+      valign: layout.subtitleValign || "middle",
     });
   }
 
   sl.addShape(pres.shapes.LINE, {
-    x: 4,
-    y: 4.0,
-    w: 2,
-    h: 0,
-    line: { color: C.accent, width: 2 },
+    x: layout.dividerX ?? 4,
+    y: layout.dividerY ?? 4.0,
+    w: layout.dividerW ?? 2,
+    h: layout.dividerH ?? 0,
+    line: { color: layout.dividerColor || C.accent, width: layout.dividerWidth ?? 2 },
   });
 
   if (s.contact) {
     sl.addText(s.contact, {
-      x: 1,
-      y: 4.5,
-      w: 8,
-      h: 0.5,
-      fontSize: 11,
+      x: layout.contactX ?? 1,
+      y: layout.contactY ?? 4.5,
+      w: layout.contactW ?? 8,
+      h: layout.contactH ?? 0.5,
+      fontSize: layout.contactFontSize ?? 11,
       fontFace: font.body || "Arial",
-      color: C.gray,
-      align: "center",
+      color: layout.contactColor || C.gray,
+      align: layout.contactAlign || "center",
     });
   }
 }
