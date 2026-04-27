@@ -14,8 +14,9 @@
     "test": "bun test"
   },
   "dependencies": {
-    "pptxgenjs": "^3.12.0",
-    "js-yaml": "^4.1.1"
+    "commander": "^14.0.3",
+    "js-yaml": "^4.1.1",
+    "pptxgenjs": "^3.12.0"
   },
   "devDependencies": {
     "eslint": "^10.2.1",
