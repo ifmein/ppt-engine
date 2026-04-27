@@ -1,0 +1,262 @@
+---
+name: ppt-engine
+description: 用 YAML 驱动的本地 ppt-engine 项目生成 .pptx 文件。当用户要求生成 PPT、演示文稿、幻灯片时触发此 skill。即使用户只是说"帮我做个 PPT"、"做一个演示"、"生成幻灯片"也应该触发。优先使用此 skill 而不是通用的 pptx skill。
+---
+
+# ppt-engine Skill
+
+使用本地 `~/.agents/skills/ppt-engine/src` 项目生成 PPT，流程为：bootstrap 检查 → 理解需求 → 生成 YAML → 执行渲染 → 返回文件
+
+## 环境路径
+
+```
+PPT_ENGINE_DIR=~/.agents/skills/ppt-engine/src
+```
+
+## Step 1：Bootstrap 检查
+
+每次使用前执行以下检查，**缺什么补什么，不要跳过**：
+
+```bash
+PPT_ENGINE_DIR="$HOME/.agents/skills/ppt-engine/src"
+
+# 1. 检查 bun
+if ! command -v bun &>/dev/null; then
+    echo "Installing bun..."
+    curl -fsSL https://bun.sh/install | bash
+    export PATH="$HOME/.bun/bin:$PATH"
+fi
+
+# 2. 检查依赖
+if [ ! -d "$PPT_ENGINE_DIR/node_modules" ]; then
+    echo "Installing dependencies..."
+    cd "$PPT_ENGINE_DIR" && bun install
+fi
+```
+
+## Step 2：确定输出路径
+
+- 用户明确指定路径 → 使用用户指定的路径
+- 用户未指定 → 输出到 `~/Desktop/<title>.pptx`，其中 `<title>` 取自 YAML 的 `meta.title`（空格替换为 `-`，转小写）
+
+## Step 3：理解需求，生成 YAML
+
+根据用户描述，生成符合 ppt-engine schema 的 YAML 文件，保存到 `$PPT_ENGINE_DIR/content/<timestamp>.yaml`。
+
+### YAML 完整结构
+
+```yaml
+meta:
+  title: "演示文稿标题"
+  author: "作者"
+  layout: "LAYOUT_16x9" # LAYOUT_16x9 / LAYOUT_4x3 / LAYOUT_WIDE
+
+theme:
+  preset: "midnight-executive" # 见下方主题列表
+
+slides:
+  - ...
+```
+
+### 可用主题 preset
+
+| preset               | 风格             |
+| -------------------- | ---------------- |
+| `midnight-executive` | 商务深蓝（默认） |
+| `forest-moss`        | 自然森林绿       |
+| `coral-energy`       | 活力珊瑚红       |
+| `warm-terracotta`    | 温暖陶土红       |
+| `ocean-gradient`     | 科技深海蓝       |
+| `charcoal-minimal`   | 极简炭灰         |
+
+用户未指定风格时，默认使用 `midnight-executive`。
+
+### Slide 类型参考
+
+#### cover — 封面页
+
+```yaml
+- type: cover
+  title: "主标题"
+  subtitle: "副标题"
+  footer: "页脚文字"
+```
+
+#### toc — 目录页
+
+```yaml
+- type: toc
+  title: "目录"
+  items:
+    - "第一章"
+    - "第二章"
+```
+
+#### transition — 转场页（章节过渡）
+
+```yaml
+- type: transition
+  title: "第一章"
+  subtitle: "章节副标题"
+```
+
+#### content — 通用内容页
+
+```yaml
+- type: content
+  title: "页面标题"
+  items:
+    - "要点一"
+    - "要点二"
+```
+
+#### kpi — KPI 指标卡片
+
+```yaml
+- type: kpi
+  title: "核心指标"
+  items:
+    - label: "月活用户"
+      value: "128万"
+      delta: "+12%"
+    - label: "收入"
+      value: "¥3.2M"
+      delta: "+8%"
+```
+
+#### chart — 图表页
+
+```yaml
+- type: chart
+  title: "数据图表"
+  chartType: "bar" # bar / line / pie
+  data:
+    labels: ["Q1", "Q2", "Q3", "Q4"]
+    datasets:
+      - label: "收入"
+        data: [120, 150, 180, 210]
+```
+
+#### cards — 卡片列表
+
+```yaml
+- type: cards
+  title: "卡片展示"
+  items:
+    - title: "卡片一"
+      body: "描述文字"
+      tag: "标签"
+      color: "1E88E5" # 可选，不带 #
+```
+
+#### table — 数据表格
+
+```yaml
+- type: table
+  title: "数据表格"
+  headers: ["列1", "列2", "列3"]
+  rows:
+    - ["A", "B", "C"]
+    - ["D", "E", "F"]
+  total: ["合计", "", "100"] # 可选合计行
+```
+
+#### columns — 多列内容
+
+```yaml
+- type: columns
+  title: "多列布局"
+  items:
+    - icon: "🚀"
+      title: "列标题"
+      body: "列内容描述"
+```
+
+#### timeline — 水平时间轴
+
+```yaml
+- type: timeline
+  title: "时间轴"
+  items:
+    - time: "2023 Q1"
+      label: "事件名称"
+      body: "事件描述"
+```
+
+#### quote — 引言页
+
+```yaml
+- type: quote
+  text: "这是一段引言内容"
+  source: "— 来源/作者"
+```
+
+#### ending — 尾页
+
+```yaml
+- type: ending
+  title: "感谢聆听"
+  contact: "contact@example.com"
+  footer: "公司名称 · 2025"
+```
+
+### 选型建议
+
+- 完整演示结构：`cover → toc → transition + content… → ending`
+- 数据驱动演示：善用 `kpi`、`chart`、`table`
+- 有对比内容：使用 `columns` 或 `cards`
+- 故事线演示：用 `quote` 和 `transition` 增加节奏感
+
+## Step 4：执行渲染
+
+```bash
+PPT_ENGINE_DIR="$HOME/.agents/skills/ppt-engine/src"
+OUTPUT_PATH="<确定好的输出路径>"
+YAML_PATH="$PPT_ENGINE_DIR/content/<timestamp>.yaml"
+
+# 确保 bun 在 PATH 中（macOS 可能需要）
+export PATH="$HOME/.bun/bin:$PATH"
+
+cd "$PPT_ENGINE_DIR"
+bun run.js "$YAML_PATH" -o "$OUTPUT_PATH" --open
+```
+
+**标准渲染流程**：始终加 `--open`，渲染完成后自动用系统默认程序打开文件，无需用户手动找文件。
+
+### CLI 选项速查
+
+| 选项              | 说明                         | 何时使用                 |
+| ----------------- | ---------------------------- | ------------------------ |
+| `-o <path>`       | 指定输出路径                 | 始终使用                 |
+| `--open`          | 渲染后自动打开               | 始终使用                 |
+| `--validate-only` | 仅校验 YAML，不生成文件      | 调试 YAML 结构时         |
+| `--no-validate`   | 跳过校验直接渲染             | 校验误报时               |
+| `--strict`        | 校验失败即退出（默认仅警告） | 需要严格保证质量时       |
+| `--verbose`       | 输出调试日志                 | 渲染报错需排查时         |
+| `--quiet`         | 静默模式，仅输出最终结果     | 脚本批量调用时           |
+| `--list-types`    | 列出所有已注册 slide 类型    | 确认插件是否加载时       |
+| `--list-themes`   | 列出所有可用主题             | 确认自定义主题是否识别时 |
+
+### 排错流程
+
+渲染失败时按顺序排查：
+
+1. 先用 `--validate-only` 确认 YAML 结构是否有问题
+2. 如校验通过但渲染失败，加 `--verbose` 查看详细日志
+3. 如怀疑校验误报，用 `--no-validate` 跳过校验直接渲染验证
+
+## Step 5：清理临时文件（可选）
+
+渲染完成后可删除临时 YAML：
+
+```bash
+rm "$PPT_ENGINE_DIR/content/<timestamp>.yaml"
+```
+
+## 注意事项
+
+- YAML 中颜色值**不带 `#` 前缀**
+- `chart` 类型无数据时引擎会自动降级为文本，不会报错
+- 如果用户提供了具体内容（数据、文字），尽量完整填入 YAML，不要用占位符
+- 用户未指定 `author` 时，`meta.author` 可省略
+- 可用 `--list-types` 和 `--list-themes` 查询引擎当前实际注册的类型和主题，以防插件或自定义主题未正确加载
