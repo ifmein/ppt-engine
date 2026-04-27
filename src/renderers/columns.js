@@ -17,27 +17,47 @@ function render(pres, s, C, font) {
 
     if (item.icon) {
       sl.addShape(pres.shapes.OVAL, {
-        x: x + cardW / 2 - 0.4, y: yBase, w: 0.8, h: 0.8,
+        x: x + cardW / 2 - 0.4,
+        y: yBase,
+        w: 0.8,
+        h: 0.8,
         fill: { color: C.light },
       });
       sl.addText(item.icon, {
-        x: x + cardW / 2 - 0.4, y: yBase, w: 0.8, h: 0.8,
+        x: x + cardW / 2 - 0.4,
+        y: yBase,
+        w: 0.8,
+        h: 0.8,
         fontSize: 24,
-        align: "center", valign: "middle",
+        align: "center",
+        valign: "middle",
       });
     }
 
     sl.addText(item.title, {
-      x, y: yBase + 1.0, w: cardW, h: 0.4,
-      fontSize: 15, fontFace: font.title || "Arial", color: C.primary, bold: true,
-      align: "center", valign: "middle",
+      x,
+      y: yBase + 1.0,
+      w: cardW,
+      h: 0.4,
+      fontSize: 15,
+      fontFace: font.title || "Arial",
+      color: C.primary,
+      bold: true,
+      align: "center",
+      valign: "middle",
     });
 
     if (item.desc) {
       sl.addText(item.desc, {
-        x: x + 0.15, y: yBase + 1.5, w: cardW - 0.3, h: 1.2,
-        fontSize: 11, fontFace: font.body || "Arial", color: C.gray,
-        align: "center", valign: "top",
+        x: x + 0.15,
+        y: yBase + 1.5,
+        w: cardW - 0.3,
+        h: 1.2,
+        fontSize: 11,
+        fontFace: font.body || "Arial",
+        color: C.gray,
+        align: "center",
+        valign: "top",
       });
     }
   });

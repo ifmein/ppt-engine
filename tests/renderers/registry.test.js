@@ -2,8 +2,17 @@ import { describe, it, expect } from "bun:test";
 import { listTypes, register } from "../../src/renderers/registry.js";
 
 const BUILTIN_TYPES = [
-  "cover", "toc", "kpi", "chart", "cards",
-  "table", "columns", "transition", "timeline", "content", "ending",
+  "cover",
+  "toc",
+  "kpi",
+  "chart",
+  "cards",
+  "table",
+  "columns",
+  "transition",
+  "timeline",
+  "content",
+  "ending",
 ];
 
 describe("registry", () => {

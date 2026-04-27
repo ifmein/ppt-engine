@@ -66,7 +66,9 @@ function render(pres, s, C, font) {
   const colW = s.col_widths ? s.col_widths : Array(totalCols).fill(defaultColW);
 
   sl.addTable(allRows, {
-    x: 0.8, y: 1.8, w: tableW,
+    x: 0.8,
+    y: 1.8,
+    w: tableW,
     colW,
     rowH: [0.45, ...Array(dataRows.length).fill(0.45), ...(s.footer ? [0.5] : [])],
     border: { pt: 0.5, color: C.muted },

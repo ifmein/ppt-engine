@@ -7,7 +7,7 @@ meta:
   title: "2025 Jeep 品牌年度回顾"
   author: "Jeep China"
   subject: "年度总结报告"
-  layout: "LAYOUT_16x9"     # LAYOUT_16x9 / LAYOUT_4x3 / LAYOUT_WIDE
+  layout: "LAYOUT_16x9" # LAYOUT_16x9 / LAYOUT_4x3 / LAYOUT_WIDE
 
 # ── 主题配置 ──
 # 可以直接用预设配色名, 也可以手写颜色
@@ -15,21 +15,20 @@ theme:
   # preset: "midnight-executive"   # 预设: midnight-executive / forest-moss / coral-energy / warm-terracotta
   # 手写配色优先级高于 preset
   colors:
-    primary: "1E2761"       # 主色 - 深蓝
-    secondary: "CADCFC"     # 辅色 - 冰蓝
-    accent: "3B82F6"        # 强调色 - 亮蓝
+    primary: "1E2761" # 主色 - 深蓝
+    secondary: "CADCFC" # 辅色 - 冰蓝
+    accent: "3B82F6" # 强调色 - 亮蓝
     white: "FFFFFF"
     dark: "0D1B3E"
     gray: "64748B"
     light: "F0F4FF"
-    muted: "E2E8F0"         # 边框/分割线
+    muted: "E2E8F0" # 边框/分割线
   font:
     title: "Arial"
     body: "Arial"
 
 # ── 幻灯片列表 ──
 slides:
-
   # --- 封面 ---
   - type: cover
     title: "2025 Jeep 品牌年度回顾"
@@ -57,7 +56,7 @@ slides:
   - type: kpi
     title: "年度核心数据"
     subtitle: "Key Performance Indicators"
-    columns: 4            # 一行几个卡片
+    columns: 4 # 一行几个卡片
     items:
       - value: "28.6 亿"
         label: "全年营收"
@@ -77,8 +76,8 @@ slides:
     title: "季度销量趋势"
     subtitle: "Quarterly Sales Trend"
     chart:
-      type: bar                   # bar / line / pie
-      direction: col              # col (柱状) / bar (条形)
+      type: bar # bar / line / pie
+      direction: col # col (柱状) / bar (条形)
       labels: ["Q1", "Q2", "Q3", "Q4"]
       series:
         - name: "牧马人"
@@ -97,7 +96,7 @@ slides:
   - type: cards
     title: "年度营销战役"
     subtitle: "2025 Campaign Highlights"
-    columns: 2           # 网格列数
+    columns: 2 # 网格列数
     items:
       - tag: "Q1"
         title: "新春 Jeep 家宴"
@@ -142,6 +141,11 @@ slides:
       - icon: "💡"
         title: "用户体验升级"
         desc: "全新 APP 上线, 打通购车-用车-社交全链路服务"
+
+  # --- 引言页 (quote 插件演示) ---
+  - type: quote
+    quote: "越野精神不是征服自然，而是与自然共舞。真正的探险者，既有勇往直前的力量，也有敬畏大地的智慧。"
+    author: "— Jeep 品牌理念"
 
   # --- 尾页 ---
   - type: ending

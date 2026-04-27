@@ -89,16 +89,16 @@ ppt-engine/
 
 #### 任务
 
-- [ ] **1.1** 创建 `src/` 目录结构，建立所有子目录和空文件占位
-- [ ] **1.2** 提取 `PALETTES` 到 `src/theme/palettes.js`，导出命名常量
-- [ ] **1.3** 提取 `resolveTheme()` 到 `src/theme/index.js`，支持加载外部 YAML 主题文件
-- [ ] **1.4** 提取 `addSlideMeta()` 到 `src/renderers/helpers.js`
-- [ ] **1.5** 逐一提取每个 slide 渲染函数到 `src/renderers/<type>.js`，每个文件导出 `render(pres, s, C, font)` 函数
-- [ ] **1.6** 创建 `src/renderers/registry.js`，自动 import 所有内置渲染器并挂载到 `Map`
-- [ ] **1.7** 提取核心渲染编排到 `src/engine.js`（读 YAML → 解析主题 → 循环渲染 → 写文件）
-- [ ] **1.8** 提取 CLI 参数解析到 `src/cli.js`
-- [ ] **1.9** 更新 `run.js` 为一行入口：`import './src/cli.js'`
-- [ ] **1.10** 运行 `bun run.js content/demo.yaml` 验证输出与 v1.0.0 一致
+- [x] **1.1** 创建 `src/` 目录结构，建立所有子目录和空文件占位
+- [x] **1.2** 提取 `PALETTES` 到 `src/theme/palettes.js`，导出命名常量
+- [x] **1.3** 提取 `resolveTheme()` 到 `src/theme/index.js`，支持加载外部 YAML 主题文件
+- [x] **1.4** 提取 `addSlideMeta()` 到 `src/renderers/helpers.js`
+- [x] **1.5** 逐一提取每个 slide 渲染函数到 `src/renderers/<type>.js`，每个文件导出 `render(pres, s, C, font)` 函数
+- [x] **1.6** 创建 `src/renderers/registry.js`，自动 import 所有内置渲染器并挂载到 `Map`
+- [x] **1.7** 提取核心渲染编排到 `src/engine.js`（读 YAML → 解析主题 → 循环渲染 → 写文件）
+- [x] **1.8** 提取 CLI 参数解析到 `src/cli.js`
+- [x] **1.9** 更新 `run.js` 为一行入口：`import './src/cli.js'`
+- [x] **1.10** 运行 `bun run.js content/demo.yaml` 验证输出与 v1.0.0 一致
 
 **验收标准**:
 
@@ -117,20 +117,20 @@ ppt-engine/
 
 #### 任务
 
-- [ ] **2.1** 实现 `src/validate.js`：校验 YAML 必填字段（`meta.title`、`meta.layout`、`slides` 数组非空），未知 `type` 提示可用类型列表，字段类型错误给出行号和原因
-- [ ] **2.2** 在 `src/engine.js` 中渲染前调用 `validate()`，默认阻断执行（加 `--no-validate` 可跳过）
-- [ ] **2.3** 实现 `src/logger.js`：支持 `--verbose`（调试级别）和 `--quiet`（仅输出结果），统一替换散落的 `console.log/warn/error`
-- [ ] **2.4** 完善 `src/cli.js` 命令行参数：
+- [x] **2.1** 实现 `src/validate.js`：校验 YAML 必填字段（`meta.title`、`meta.layout`、`slides` 数组非空），未知 `type` 提示可用类型列表，字段类型错误给出行号和原因
+- [x] **2.2** 在 `src/engine.js` 中渲染前调用 `validate()`，默认阻断执行（加 `--no-validate` 可跳过）
+- [x] **2.3** 实现 `src/logger.js`：支持 `--verbose`（调试级别）和 `--quiet`（仅输出结果），统一替换散落的 `console.log/warn/error`
+- [x] **2.4** 完善 `src/cli.js` 命令行参数：
   - `--help` — 打印用法说明
   - `--version` — 打印当前版本
   - `--list-themes` — 列出所有内置 + 外部主题
   - `--list-types` — 列出所有已注册 slide 类型
   - `--validate-only` — 仅校验不渲染
   - `--open` — 生成后打开（原有功能保留）
-- [ ] **2.5** 实现 `src/theme/index.js` 支持从 `themes/*.yaml` 加载自定义主题，格式与 YAML content 的 `theme.colors` 一致
-- [ ] **2.6** 实现插件加载：`src/renderers/registry.js` 在初始化时扫描 `plugins/` 目录，自动 `import` 导出 `{ type, render }` 的文件并注册
-- [ ] **2.7** 在 `plugins/README.md` 中写插件编写规范（接口约定、示例最小插件）
-- [ ] **2.8** 更新 `references/ppt-engine/SKILL.md` 中的目录结构图和新增 CLI 参数
+- [x] **2.5** 实现 `src/theme/index.js` 支持从 `themes/*.yaml` 加载自定义主题，格式与 YAML content 的 `theme.colors` 一致
+- [x] **2.6** 实现插件加载：`src/renderers/registry.js` 在初始化时扫描 `plugins/` 目录，自动 `import` 导出 `{ type, render }` 的文件并注册
+- [x] **2.7** 在 `plugins/README.md` 中写插件编写规范（接口约定、示例最小插件）
+- [x] **2.8** 更新 `references/ppt-engine/SKILL.md` 中的目录结构图和新增 CLI 参数
 
 **验收标准**:
 
@@ -150,18 +150,18 @@ ppt-engine/
 
 #### 任务
 
-- [ ] **3.1** 安装并配置 ESLint：`bun add -d eslint`，写 `.eslintrc.json`（推荐 eslint:recommended + no-unused-vars + no-console 规则）
-- [ ] **3.2** 安装并配置 Prettier：`bun add -d prettier`，写 `.prettierrc`（单引号、2空格、无分号）
-- [ ] **3.3** 在 `package.json` 中添加脚本：
+- [x] **3.1** 安装并配置 ESLint：`bun add -d eslint`，写 `.eslintrc.json`（推荐 eslint:recommended + no-unused-vars + no-console 规则）
+- [x] **3.2** 安装并配置 Prettier：`bun add -d prettier`，写 `.prettierrc`（单引号、2空格、无分号）
+- [x] **3.3** 在 `package.json` 中添加脚本：
   - `"lint": "eslint src/"`
   - `"format": "prettier --write src/"`
   - `"test": "bun test"`
   - `"dev": "bun --watch run.js content/demo.yaml"` (watch 模式)
-- [ ] **3.4** 编写测试 `tests/theme.test.js`：覆盖 `resolveTheme()` 的 preset / 覆盖 / fallback 三个分支
-- [ ] **3.5** 编写测试 `tests/validate.test.js`：覆盖缺失 `meta`、缺失 `slides`、未知 `type` 三个校验场景
-- [ ] **3.6** 编写测试 `tests/renderers/registry.test.js`：验证所有 11 个内置渲染器均已注册
-- [ ] **3.7** 运行 `bun test`，所有测试通过；运行 `bun run lint`，零 error
-- [ ] **3.8** 更新 `package.json`：`"version": "2.0.0"`，补充 `"main"`, `"type": "module"` 字段
+- [x] **3.4** 编写测试 `tests/theme.test.js`：覆盖 `resolveTheme()` 的 preset / 覆盖 / fallback 三个分支
+- [x] **3.5** 编写测试 `tests/validate.test.js`：覆盖缺失 `meta`、缺失 `slides`、未知 `type` 三个校验场景
+- [x] **3.6** 编写测试 `tests/renderers/registry.test.js`：验证所有 11 个内置渲染器均已注册
+- [x] **3.7** 运行 `bun test`，所有测试通过；运行 `bun run lint`，零 error
+- [x] **3.8** 更新 `package.json`：`"version": "2.0.0"`，补充 `"main"`, `"type": "module"` 字段
 
 **验收标准**:
 
@@ -180,14 +180,14 @@ ppt-engine/
 
 #### 任务
 
-- [ ] **4.1** 实现 `themes/` 中提供 3 个预置主题 YAML 文件示例（对应现有 midnight-executive / ocean-gradient / charcoal-minimal），方便用户参考自定义
-- [ ] **4.2** 新增 slide 类型 `quote`（引用页）作为插件示例，放在 `plugins/quote.js`，验证插件机制端到端可用
-- [ ] **4.3** 支持 YAML `meta.output` 字段指定默认输出路径（CLI `-o` 优先级更高）
-- [ ] **4.4** 支持 YAML `slides` 中使用 `disabled: true` 跳过某页（开发调试用）
-- [ ] **4.5** 生成结果增加统计摘要：页数、文件大小、每种类型页数分布
-- [ ] **4.6** 更新 `content/demo.yaml`：加入 `quote` 插件类型演示页，验证完整流程
-- [ ] **4.7** 全量回归测试：`bun test && bun run lint && bun run.js content/demo.yaml --open`
-- [ ] **4.8** 更新 `references/ppt-engine/SKILL.md`：同步所有新功能说明
+- [x] **4.1** 实现 `themes/` 中提供 3 个预置主题 YAML 文件示例（对应现有 midnight-executive / ocean-gradient / charcoal-minimal），方便用户参考自定义
+- [x] **4.2** 新增 slide 类型 `quote`（引用页）作为插件示例，放在 `plugins/quote.js`，验证插件机制端到端可用
+- [x] **4.3** 支持 YAML `meta.output` 字段指定默认输出路径（CLI `-o` 优先级更高）
+- [x] **4.4** 支持 YAML `slides` 中使用 `disabled: true` 跳过某页（开发调试用）
+- [x] **4.5** 生成结果增加统计摘要：页数、文件大小、每种类型页数分布
+- [x] **4.6** 更新 `content/demo.yaml`：加入 `quote` 插件类型演示页，验证完整流程
+- [x] **4.7** 全量回归测试：`bun test && bun run lint && bun run.js content/demo.yaml --open`
+- [x] **4.8** 更新 `references/ppt-engine/SKILL.md`：同步所有新功能说明
 
 **验收标准**:
 

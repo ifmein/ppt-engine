@@ -85,11 +85,13 @@ async function buildFromFile(yamlPath, opts = {}) {
     typeSummary[slideDef.type] = (typeSummary[slideDef.type] || 0) + 1;
   }
 
-  // 确定输出路径
+  // 确定输出路径（优先级：CLI -o > YAML meta.output > 默认 output/）
   const name = basename(yamlPath, extname(yamlPath));
   const outputPath = opts.output
     ? resolve(opts.output)
-    : resolve(baseDir, "output", `${name}.pptx`);
+    : doc.meta?.output
+      ? resolve(dirname(yamlPath), doc.meta.output)
+      : resolve(baseDir, "output", `${name}.pptx`);
 
   // 确保输出目录存在
   mkdirSync(dirname(outputPath), { recursive: true });

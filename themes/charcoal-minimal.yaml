@@ -1,0 +1,11 @@
+# charcoal-minimal 主题
+# 炭灰极简，高端商务风格
+
+primary: "36454F" # 炭灰，主色
+secondary: "F2F2F2" # 米白，辅色
+accent: "212121" # 深黑强调
+white: "FFFFFF"
+dark: "1A1A1A"
+gray: "6B7280"
+light: "F8F9FA"
+muted: "DEE2E6"

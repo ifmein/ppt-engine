@@ -2,11 +2,11 @@
 # 复制此文件为 my-theme.yaml 并修改颜色值
 # 颜色不加 # 前缀（PptxGenJS 要求）
 
-primary: "1E2761"      # 主色，用于标题、装饰
-secondary: "CADCFC"    # 辅色，用于副标题、淡色文字
-accent: "3B82F6"       # 强调色，用于按钮、装饰条、高亮
-white: "FFFFFF"        # 纯白
-dark: "0D1B3E"         # 深色，用于封面背景
-gray: "64748B"         # 灰色，用于说明文字
-light: "F0F4FF"        # 浅色，用于卡片背景
-muted: "E2E8F0"        # 静音色，用于边框、分割线
+primary: "1E2761" # 主色，用于标题、装饰
+secondary: "CADCFC" # 辅色，用于副标题、淡色文字
+accent: "3B82F6" # 强调色，用于按钮、装饰条、高亮
+white: "FFFFFF" # 纯白
+dark: "0D1B3E" # 深色，用于封面背景
+gray: "64748B" # 灰色，用于说明文字
+light: "F0F4FF" # 浅色，用于卡片背景
+muted: "E2E8F0" # 静音色，用于边框、分割线

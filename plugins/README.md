@@ -16,9 +16,15 @@ function render(pres, s, C, font) {
   addSlideMeta(sl, pres, s, C, font);
 
   sl.addText(s.body || "", {
-    x: 1.2, y: 1.5, w: 7.5, h: 3.5,
-    fontSize: 16, fontFace: font.body || "Arial", color: C.dark,
-    align: "left", valign: "top",
+    x: 1.2,
+    y: 1.5,
+    w: 7.5,
+    h: 3.5,
+    fontSize: 16,
+    fontFace: font.body || "Arial",
+    color: C.dark,
+    align: "left",
+    valign: "top",
   });
 }
 
@@ -36,10 +42,10 @@ slides:
 
 ## 插件接口约定
 
-| 字段 | 类型 | 说明 |
-|------|------|------|
-| `type` | `string` | slide 类型名称，需唯一，不能与内置类型冲突 |
-| `render` | `function(pres, s, C, font)` | 渲染函数 |
+| 字段     | 类型                         | 说明                                       |
+| -------- | ---------------------------- | ------------------------------------------ |
+| `type`   | `string`                     | slide 类型名称，需唯一，不能与内置类型冲突 |
+| `render` | `function(pres, s, C, font)` | 渲染函数                                   |
 
 ### 参数说明
 

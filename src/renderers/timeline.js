@@ -17,7 +17,10 @@ function render(pres, s, C, font) {
 
   // 轴线
   sl.addShape(pres.shapes.LINE, {
-    x: startX, y: yAxis, w: 8.4, h: 0,
+    x: startX,
+    y: yAxis,
+    w: 8.4,
+    h: 0,
     line: { color: C.muted, width: 3 },
   });
 
@@ -25,14 +28,23 @@ function render(pres, s, C, font) {
     const x = startX + i * segmentW;
 
     sl.addShape(pres.shapes.OVAL, {
-      x: x - 0.12, y: yAxis - 0.12, w: 0.24, h: 0.24,
+      x: x - 0.12,
+      y: yAxis - 0.12,
+      w: 0.24,
+      h: 0.24,
       fill: { color: C.accent },
     });
 
     sl.addText(item, {
-      x: x - 1.2, y: yAxis - 1.8, w: 2.4, h: 1.5,
-      fontSize: 11, fontFace: font.body || "Arial", color: C.primary,
-      align: "center", valign: "bottom",
+      x: x - 1.2,
+      y: yAxis - 1.8,
+      w: 2.4,
+      h: 1.5,
+      fontSize: 11,
+      fontFace: font.body || "Arial",
+      color: C.primary,
+      align: "center",
+      valign: "bottom",
       margin: 0,
     });
   });

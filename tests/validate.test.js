@@ -1,7 +1,19 @@
 import { describe, it, expect } from "bun:test";
 import { validate } from "../src/validate.js";
 
-const ALL_TYPES = ["cover", "toc", "kpi", "chart", "cards", "table", "columns", "transition", "timeline", "content", "ending"];
+const ALL_TYPES = [
+  "cover",
+  "toc",
+  "kpi",
+  "chart",
+  "cards",
+  "table",
+  "columns",
+  "transition",
+  "timeline",
+  "content",
+  "ending",
+];
 
 describe("validate", () => {
   it("有效文档通过校验", () => {

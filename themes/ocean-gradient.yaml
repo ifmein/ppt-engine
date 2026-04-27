@@ -1,0 +1,11 @@
+# ocean-gradient 主题
+# 深海蓝，科技感清新风格
+
+primary: "065A82" # 深海蓝，主色
+secondary: "1C7293" # 青蓝，辅色
+accent: "21295C" # 深蓝强调
+white: "FFFFFF"
+dark: "0A1628" # 极深背景
+gray: "5F758E"
+light: "E8F4F8"
+muted: "BCCCDC"
