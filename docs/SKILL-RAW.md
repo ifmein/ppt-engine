@@ -1,6 +1,6 @@
 ---
 name: ppt-engine
-description: 用 YAML 驱动的本地 ppt-engine 项目生成 .pptx 文件。当用户要求生成 PPT、演示文稿、幻灯片时触发此 skill。即使用户只是说"帮我做个 PPT"、"做一个演示"、"生成幻灯片"也应该触发。优先使用此 skill 而不是通用的 pptx skill。
+description: 用 YAML 驱动的本地 ppt-engine 项目生成 .pptx 文件。当用户要求生成 PPT、演示文稿、幻灯片时触发此 skill。即使用户只是说"帮我做个 PPT"、"做一个演示"、"生成幻灯片"、"做一页带图片的 PPT"、"插入图片做图文混排"也应该触发。优先使用此 skill 而不是通用的 pptx skill。
 ---
 
 # ppt-engine Skill
@@ -223,12 +223,18 @@ slides:
       text: "小节标题"
     - type: paragraph
       text: "一段正文"
+    - type: image
+      path: "./assets/architecture.png"
+      w: 4.2
+      h: 2.2
     - type: list
       items: ["要点一", "要点二"]
     - type: code-block
       language: "yaml"
       code: "type: rich-content"
 ```
+
+适合图文混排。`rich-content.blocks` 支持 `image`，图片字段使用 `path` 或 `src` 指向本地文件；`w/h` 可选，不写时走默认尺寸。
 
 #### freeform — 自由布局页（插件）
 
@@ -242,6 +248,12 @@ slides:
       w: 4
       h: 1
       content: "左侧文字"
+    - type: image
+      path: "./assets/product-shot.png"
+      x: 5.4
+      y: 0.6
+      w: 3.8
+      h: 2.4
     - type: shape
       x: 5.5
       y: 0.5
@@ -250,6 +262,15 @@ slides:
       shape: rect
       fill: light
 ```
+
+适合精确排版。`freeform.blocks` 支持 `image`，但必须显式提供 `x/y/w/h`。
+
+### 图片使用说明
+
+- 目前图片能力主要通过 `rich-content` 和 `freeform` 两种插件页型提供，不是所有内置 slide 都支持直接插图。
+- 图片请优先使用本地文件路径，写在 `path` 或 `src` 字段。
+- 当前实现不支持 `http(s)` 直链图片；如传入网络 URL，`rich-content` 会显示提示文本，`freeform` 会报渲染警告。
+- 需要“正文自然流 + 插图”时优先用 `rich-content`；需要海报式、拼贴式、精确坐标布局时优先用 `freeform`。
 
 #### ending — 尾页
 
@@ -316,6 +337,7 @@ rm "$PPT_ENGINE_DIR/content/<timestamp>.yaml"
 ## 注意事项
 
 - YAML 中颜色值**不带 `#` 前缀**
+- 图片建议使用相对 YAML 文件可访问的本地路径，避免运行目录变化导致找不到资源
 - `chart` 类型无数据时引擎会自动降级为文本，不会报错
 - 如果用户提供了具体内容（数据、文字），尽量完整填入 YAML，不要用占位符
 - 用户未指定 `author` 时，`meta.author` 可省略
