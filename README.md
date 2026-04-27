@@ -11,10 +11,10 @@ YAML 驱动的 PPT 生成引擎。用结构化 YAML 描述演示文稿内容，�
 bun install
 
 # 生成演示 PPT
-bun run.js content/demo.yaml --open
+bun run.js content/demo-1.yaml --open
 
 # 生成到指定路径
-bun run.js content/demo.yaml -o output/my-deck.pptx
+bun run.js content/demo-1.yaml -o content/my-deck.pptx
 ```
 
 ## YAML 结构
@@ -50,7 +50,7 @@ slides:
       - "要点二"
 ```
 
-完整示例见 [`content/demo.yaml`](content/demo.yaml)。
+完整示例见 [`content/demo-1.yaml`](content/demo-1.yaml)。
 
 ## Slide 类型
 
@@ -145,7 +145,7 @@ slides:
 ## CLI 参考
 
 ```
-bun run.js <content.yaml>              生成 PPT 到 output/
+bun run.js <content.yaml>              生成 PPT 到 content/
 bun run.js <content.yaml> -o <path>    指定输出路径
 bun run.js --list-types                列出所有 slide 类型
 bun run.js --list-themes               列出所有可用主题

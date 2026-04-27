@@ -7,7 +7,7 @@ YAML 驱动的 PPT 生成引擎，v2.0.0 模块化架构。
 ```bash
 bun test                                    # 运行所有单元测试（当前 15 个，全应通过）
 bun run lint                                # ESLint 检查 src/（零 error）
-bun run.js content/demo.yaml --verbose      # 端到端生成演示 PPT
+bun run.js content/demo-1.yaml --verbose      # 端到端生成演示 PPT
 bun run.js --list-types                     # 列出已注册的 slide 类型
 bun run.js --list-themes                    # 列出可用主题
 ```
@@ -50,7 +50,7 @@ tests/              bun:test 单元测试
 - 不要复用 option 对象，每次新建
 - 使用 `bullet: true`，不要 unicode `•`
 
-**输出路径优先级**：CLI `-o` > `meta.output` > `output/<name>.pptx`
+**输出路径优先级**：CLI `-o` > `meta.output` > `content/<name>_YYYYMMDDHHmmss.pptx`
 
 **跳过某页调试**：在 slide 上加 `disabled: true`，不删内容。
 

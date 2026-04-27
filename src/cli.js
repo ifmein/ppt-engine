@@ -3,7 +3,7 @@
  * ppt-engine CLI 入口
  *
  * 用法:
- *   bun run.js <content.yaml>                         输出到 output/
+ *   bun run.js <content.yaml>                         输出到 content/
  *   bun run.js <content.yaml> -o <output.pptx>        指定输出路径
  *   bun run.js <content.yaml> --open                  生成后打开
  *   bun run.js <content.yaml> --validate-only         仅校验
@@ -33,7 +33,7 @@ function printHelp() {
 ppt-engine v${pkg.version} — YAML 驱动 PPT 生成引擎
 
 用法:
-  bun run.js <content.yaml>                    生成 PPT 到 output/
+  bun run.js <content.yaml>                    生成 PPT 到 content/
   bun run.js <content.yaml> -o <out.pptx>      指定输出路径
   bun run.js <content.yaml> --open             生成后直接打开
 

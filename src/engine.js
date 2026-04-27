@@ -93,14 +93,14 @@ async function buildFromFile(yamlPath, opts = {}) {
     typeSummary[slideDef.type] = (typeSummary[slideDef.type] || 0) + 1;
   }
 
-  // 确定输出路径（优先级：CLI -o > YAML meta.output > 默认 output/）
+  // 确定输出路径（优先级：CLI -o > YAML meta.output > 默认 content/）
   const name = basename(yamlPath, extname(yamlPath));
   const ts = new Date().toISOString().replace(/[-:T]/g, "").slice(0, 14); // YYYYMMDDHHmmss
   const outputPath = opts.output
     ? resolve(opts.output)
     : doc.meta?.output
       ? resolve(dirname(yamlPath), doc.meta.output)
-      : resolve(baseDir, "output", `${name}_${ts}.pptx`);
+      : resolve(baseDir, "content", `${name}_${ts}.pptx`);
 
   // 确保输出目录存在
   mkdirSync(dirname(outputPath), { recursive: true });

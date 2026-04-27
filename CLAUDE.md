@@ -10,11 +10,11 @@ bun test                 # run all unit tests (bun:test)
 bun run lint             # ESLint on src/
 bun run format           # Prettier format src/
 bun run dev              # watch mode — re-generates PPT on YAML change
-bun run.js content/demo.yaml                 # generate PPT to output/
-bun run.js content/demo.yaml -o out.pptx     # specify output path
-bun run.js content/demo.yaml --open          # generate + open
-bun run.js content/demo.yaml --validate-only # yaml validation only
-bun run.js content/demo.yaml --verbose       # debug logging
+bun run.js content/demo-1.yaml                 # generate PPT to content/
+bun run.js content/demo-1.yaml -o out.pptx     # specify output path
+bun run.js content/demo-1.yaml --open          # generate + open
+bun run.js content/demo-1.yaml --validate-only # yaml validation only
+bun run.js content/demo-1.yaml --verbose       # debug logging
 bun run.js --list-types                      # list registered slide types
 bun run.js --list-themes                     # list available themes
 ```
@@ -43,7 +43,7 @@ YAML file  →  cli.js  →  engine.js  →  .pptx file
 - **PptxGenJS colors** — never use `#` prefix: `"FF0000"` not `"#FF0000"`. All palette values and theme files already follow this rule.
 - **Never reuse option objects** passed to PptxGenJS — create a fresh object literal each time.
 - **Use `bullet: true`** in PptxGenJS for bullet lists, never prepend unicode `•`.
-- **Output path priority**: CLI `-o` > YAML `meta.output` > `output/<name>.pptx`.
+- **Output path priority**: CLI `-o` > YAML `meta.output` > `content/<name>_YYYYMMDDHHmmss.pptx`.
 - **`disabled: true`** on a slide skips it without deleting from YAML (useful for debugging).
 - **Validation** is non-blocking by default (errors become warnings); `--strict` makes errors fatal.
 - **Font config** lives at `theme.font: { title, body }` and sets the PPTX document theme head/body fonts. Individual renderers reference `font.title` and `font.body` for text elements.
