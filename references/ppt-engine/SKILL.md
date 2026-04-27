@@ -20,7 +20,7 @@ compatibility:
 ## 项目位置
 
 ```
-/Users/jellyfish/www/vhost/ppt-engine/
+ppt-engine/
 ├── src/
 │   ├── cli.js              # CLI 入口，参数解析
 │   ├── engine.js           # 核心渲染编排
@@ -50,7 +50,7 @@ compatibility:
 ## 基本用法
 
 ```bash
-cd /Users/jellyfish/www/vhost/ppt-engine
+cd ppt-engine
 bun run.js content/xxx.yaml              # 生成 output/xxx.pptx
 bun run.js content/xxx.yaml -o out.pptx  # 指定输出路径
 bun run.js content/xxx.yaml --open       # 生成后直接打开
@@ -103,7 +103,7 @@ slides:
 ### 3. 执行生成
 
 ```bash
-cd /Users/jellyfish/www/vhost/ppt-engine
+cd ppt-engine
 bun run.js content/xxx.yaml --open
 ```
 
