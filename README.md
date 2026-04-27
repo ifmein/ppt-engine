@@ -124,7 +124,7 @@ bun run.js <content.yaml> --strict     校验失败即退出
 ## 开发
 
 ```bash
-bun test          # 运行单元测试（13 个）
+bun test          # 运行单元测试（当前 15 个）
 bun run lint      # ESLint 检查
 bun run format    # Prettier 格式化
 bun run dev       # watch 模式，修改 YAML 自动重新生成
@@ -160,7 +160,7 @@ src/
   renderers/
     registry.js     渲染器注册表，支持插件动态加载
     helpers.js      addSlideMeta() 等共享辅助
-    <type>.js       每种 slide 类型独立文件（11 个内置）
+    <type>.js       每种 slide 类型独立文件（11 个内置，插件会动态扩展）
 plugins/            外部插件（自动注册）
 themes/             外部主题 YAML（自动识别）
 content/            内容 YAML 文件

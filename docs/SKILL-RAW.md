@@ -88,8 +88,11 @@ slides:
 - type: toc
   title: "目录"
   items:
-    - "第一章"
-    - "第二章"
+    - num: "01"
+      title: "第一章"
+      desc: "章节说明"
+    - num: "02"
+      title: "第二章"
 ```
 
 #### transition — 转场页（章节过渡）
@@ -105,10 +108,21 @@ slides:
 ```yaml
 - type: content
   title: "页面标题"
+  hideMeta: false # true 时跳过模板头部
+  layout:
+    content:
+      x: 1.0
+      y: 1.6
+      w: 8.0
+      h: 3.0
+      fontSize: 14
   items:
     - "要点一"
     - "要点二"
 ```
+
+`content.items` 必须是字符串数组（`string[]`），上面的写法是正确的。
+如果出现空白页，优先检查是否把该写法误用于 `toc`（`toc.items` 需要对象数组，字段为 `num/title/desc`）。
 
 #### kpi — KPI 指标卡片
 
@@ -129,12 +143,18 @@ slides:
 ```yaml
 - type: chart
   title: "数据图表"
-  chartType: "bar" # bar / line / pie
-  data:
+  chart:
+    type: "bar" # bar / line / pie
+    direction: "col" # bar 图时可选 col/bar
     labels: ["Q1", "Q2", "Q3", "Q4"]
-    datasets:
-      - label: "收入"
-        data: [120, 150, 180, 210]
+    series:
+      - name: "收入"
+        values: [120, 150, 180, 210]
+  sidebar:
+    show: true
+    label: "同比"
+    value: "+18%"
+    desc: "较去年同期"
 ```
 
 #### cards — 卡片列表
@@ -144,9 +164,9 @@ slides:
   title: "卡片展示"
   items:
     - title: "卡片一"
-      body: "描述文字"
+      desc: "描述文字"
       tag: "标签"
-      color: "1E88E5" # 可选，不带 #
+      tag_color: "1E88E5" # 可选，不带 #
 ```
 
 #### table — 数据表格
@@ -158,7 +178,7 @@ slides:
   rows:
     - ["A", "B", "C"]
     - ["D", "E", "F"]
-  total: ["合计", "", "100"] # 可选合计行
+  footer: ["合计", "", "100"] # 可选合计行
 ```
 
 #### columns — 多列内容
@@ -169,7 +189,7 @@ slides:
   items:
     - icon: "🚀"
       title: "列标题"
-      body: "列内容描述"
+      desc: "列内容描述"
 ```
 
 #### timeline — 水平时间轴
@@ -178,17 +198,57 @@ slides:
 - type: timeline
   title: "时间轴"
   items:
-    - time: "2023 Q1"
-      label: "事件名称"
-      body: "事件描述"
+    - "2023 Q1 立项"
+    - "2023 Q2 试点"
+    - "2023 Q3 上线"
 ```
 
 #### quote — 引言页
 
 ```yaml
 - type: quote
-  text: "这是一段引言内容"
-  source: "— 来源/作者"
+  quote: "这是一段引言内容"
+  author: "— 来源/作者"
+```
+
+#### rich-content — 富文本页（插件）
+
+```yaml
+- type: rich-content
+  title: "富文本示例"
+  subtitle: "图文混排"
+  blocks:
+    - type: heading
+      level: 2
+      text: "小节标题"
+    - type: paragraph
+      text: "一段正文"
+    - type: list
+      items: ["要点一", "要点二"]
+    - type: code-block
+      language: "yaml"
+      code: "type: rich-content"
+```
+
+#### freeform — 自由布局页（插件）
+
+```yaml
+- type: freeform
+  hideMeta: true
+  blocks:
+    - type: text
+      x: 0.5
+      y: 0.5
+      w: 4
+      h: 1
+      content: "左侧文字"
+    - type: shape
+      x: 5.5
+      y: 0.5
+      w: 4
+      h: 2
+      shape: rect
+      fill: light
 ```
 
 #### ending — 尾页
