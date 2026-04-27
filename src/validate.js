@@ -33,9 +33,7 @@ function validate(doc, registeredTypes = [], opts = {}) {
       }
     }
     if (doc.meta.layout && !VALID_LAYOUTS.includes(doc.meta.layout)) {
-      warnings.push(
-        `meta.layout "${doc.meta.layout}" 不在支持列表中，有效值: ${VALID_LAYOUTS.join(", ")}`
-      );
+      warnings.push(`meta.layout "${doc.meta.layout}" 不在支持列表中，有效值: ${VALID_LAYOUTS.join(", ")}`);
     }
   }
 
@@ -58,9 +56,7 @@ function validate(doc, registeredTypes = [], opts = {}) {
         return;
       }
       if (registeredTypes.length > 0 && !registeredTypes.includes(slide.type)) {
-        errors.push(
-          `slides[${idx}]: 未知 type "${slide.type}"，已注册类型: ${registeredTypes.join(", ")}`
-        );
+        errors.push(`slides[${idx}]: 未知 type "${slide.type}"，已注册类型: ${registeredTypes.join(", ")}`);
       }
     });
   }

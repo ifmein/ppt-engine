@@ -37,9 +37,7 @@ async function loadPlugins(baseDir = process.cwd()) {
   const pluginsDir = resolve(baseDir, "plugins");
   if (!existsSync(pluginsDir)) return;
 
-  const files = readdirSync(pluginsDir).filter(
-    (f) => f.endsWith(".js") && f !== "README.md"
-  );
+  const files = readdirSync(pluginsDir).filter((f) => f.endsWith(".js") && f !== "README.md");
 
   for (const file of files) {
     const filePath = resolve(pluginsDir, file);

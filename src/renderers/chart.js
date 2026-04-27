@@ -8,13 +8,7 @@ function render(pres, s, C, font) {
   addSlideMeta(sl, pres, s, C, font);
 
   const chart = s.chart;
-  if (
-    !chart ||
-    !chart.labels ||
-    chart.labels.length === 0 ||
-    !chart.series ||
-    chart.series.length === 0
-  ) {
+  if (!chart || !chart.labels || chart.labels.length === 0 || !chart.series || chart.series.length === 0) {
     // 降级为文本展示
     const items = s.items || [];
     if (items.length > 0) {
