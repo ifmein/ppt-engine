@@ -1,0 +1,229 @@
+# 由 脚本.md 自动解析生成
+# slides: 35 页
+
+meta:
+  title: "宠物保健业数字营销业务拓展"
+  subject: "宠物保健业数字营销业务拓展"
+  layout: "LAYOUT_16x9"
+
+theme:
+  colors:
+    primary: "C41E3A"
+    secondary: "F5E6E8"
+    accent: "C41E3A"
+    white: "FFFFFF"
+    dark: "222222"
+    gray: "666666"
+    light: "FFF5F5"
+    muted: "E8D5D5"
+  font:
+    title: "微软雅黑"
+    body: "微软雅黑"
+
+slides:
+
+  # --- P1: 封面 ---
+  - type: cover
+    title: "封面"
+    subtitle: "Cover Page"
+    footer: "Cover Page"
+
+  # --- P2: 目录 ---
+  - type: toc
+    title: "目录"
+    subtitle: "Contents"
+    items:
+      - num: "01"
+        title: ". 市场背景"
+        desc: "2. 业务切入点"
+
+  # --- P3: 市场全景：为什么是宠物保健业？ ---
+  - type: chart
+    title: "市场全景：为什么是宠物保健业？"
+    subtitle: "Market Overview"
+    chart:
+      type: line
+      direction: col
+      labels: []
+      series: []
+    items:
+      - "2025年市场规模：3126亿元 (+4.1%) 3。"
+      - "保健细分：126.5亿元 (+15.7%) 3。"
+      - "线上渗透：68.1% (短视频/小红书为主阵地) 3。"
+
+  # --- P4: 增长引擎：猫经济爆发 ---
+  - type: chart
+    title: "增长引擎：猫经济爆发"
+    subtitle: "Growth Engine: Cat Economy"
+    chart:
+      type: bar
+      direction: col
+      labels: []
+      series: []
+    items:
+      - "猫只数 (7289万) 已反超犬 (5222万) 3。"
+      - "特色保健品增速：270% 3。"
+      - "用户画像：年轻化、愿为健康付溢价 3。"
+
+  # --- P5: 数字营销现状与痛点 ---
+  - type: transition
+    title: "数字营销现状与痛点"
+    subtitle: "Current Status & Pain Points"
+
+  # --- P6: 三大业务切入点 ---
+  - type: transition
+    title: "三大业务切入点"
+    subtitle: "Core Business Entry Points"
+    items:
+      - ". 猫保健品全案服务；2. 功能性产品种草；3. 私域运营与 CRM 4。"
+
+  # --- P7: 切入点一：猫保健品全案服务 ---
+  - type: content
+    title: "切入点一：猫保健品全案服务"
+    subtitle: "Cat Health Marketing"
+
+  # --- P8: 切入点二：功能性产品种草营销 ---
+  - type: content
+    title: "切入点二：功能性产品种草营销"
+    subtitle: "Functional Product Promotion"
+
+  # --- P9: 切入点三：私域运营与 CRM ---
+  - type: content
+    title: "切入点三：私域运营与 CRM"
+    subtitle: "Private Traffic & CRM"
+
+  # --- P10: 业务切入点数据支撑 ---
+  - type: kpi
+    title: "业务切入点数据支撑"
+    subtitle: "Data Support"
+    items:
+
+  # --- P11: 我们的竞争优势 ---
+  - type: content
+    title: "我们的竞争优势"
+    subtitle: "Competitive Advantages"
+
+  # --- P12: 目标客户优先级 ---
+  - type: timeline
+    title: "目标客户优先级"
+    subtitle: "Customer Priority"
+
+  # --- P13: 整体推进节奏 ---
+  - type: timeline
+    title: "整体推进节奏"
+    subtitle: "Overall Timeline"
+    items:
+      - "Q2 筹备 \\-\\> Q3 试跑 \\-\\> Q4 扩张 \\-\\> 2027.Q2 成熟 6。"
+
+  # --- P14: 操作计划-筹备期 ---
+  - type: timeline
+    title: "操作计划-筹备期"
+    subtitle: "Q2: Preparation"
+
+  # --- P15: 操作计划-试跑期 ---
+  - type: timeline
+    title: "操作计划-试跑期"
+    subtitle: "Q3: Trial Phase"
+
+  # --- P16: 操作计划-扩张期 ---
+  - type: timeline
+    title: "操作计划-扩张期"
+    subtitle: "Q4-Q1: Expansion"
+
+  # --- P17: 服务产品定价 ---
+  - type: table
+    title: "服务产品定价"
+    subtitle: "Service Pricing"
+
+  # --- P18: 核心服务流程 ---
+  - type: content
+    title: "核心服务流程"
+    subtitle: "Core Service Workflow"
+
+  # --- P19: 技术工具支撑 ---
+  - type: content
+    title: "技术工具支撑"
+    subtitle: "Tech & Tools"
+
+  # --- P20: 衡量指标体系 ---
+  - type: kpi
+    title: "衡量指标体系"
+    subtitle: "KPI Framework"
+    items:
+
+  # --- P21: 客户评测机制 ---
+  - type: content
+    title: "客户评测机制"
+    subtitle: "Evaluation Mechanism"
+
+  # --- P22: 不可抗力影响分析 ---
+  - type: kpi
+    title: "不可抗力影响分析"
+    subtitle: "Force Majeure Analysis"
+    items:
+
+  # --- P23: 2026年业绩预估 ---
+  - type: kpi
+    title: "2026年业绩预估"
+    subtitle: "Performance Forecast"
+    items:
+
+  # --- P24: 预算计划 ---
+  - type: kpi
+    title: "预算计划"
+    subtitle: "Budget Allocation"
+    items:
+
+  # --- P25: 盈亏平衡分析 ---
+  - type: kpi
+    title: "盈亏平衡分析"
+    subtitle: "Breakeven Analysis"
+    items:
+
+  # --- P26: 团队配置方案 ---
+  - type: content
+    title: "团队配置方案"
+    subtitle: "Team Structure"
+
+  # --- P29: 风险总览矩阵 ---
+  - type: content
+    title: "风险总览矩阵"
+    subtitle: "Risk Matrix"
+
+  # --- P34: 方案核心总结 ---
+  - type: kpi
+    title: "方案核心总结"
+    subtitle: "Executive Summary"
+    items:
+
+  # --- P35: 立即行动清单 ---
+  - type: kpi
+    title: "立即行动清单"
+    subtitle: "Action Plan"
+    items:
+
+  # --- P36: 感谢与 Q\&A ---
+  - type: ending
+    title: "感谢与 Q\\&A"
+    subtitle: "Thank You"
+    contact: "Thank You"
+
+  # --- P37: 附录 A：市场数据来源清单 (Data Sources) 14 ---
+  - type: content
+    title: "附录 A：市场数据来源清单 (Data Sources) 14"
+
+  # --- P38: 附录 B：竞品服务商分析 (Competitor Analysis) 14 ---
+  - type: content
+    title: "附录 B：竞品服务商分析 (Competitor Analysis) 14"
+
+  # --- P39: 附录 C：KOL 资源库清单 (KOL Database) 14 ---
+  - type: content
+    title: "附录 C：KOL 资源库清单 (KOL Database) 14"
+
+  # --- P40: 附录 D：合规禁词清单 (Compliance Guidelines) 14 ---
+  - type: content
+    title: "附录 D：合规禁词清单 (Compliance Guidelines) 14"
+
+  # --- P41: 附录 E：名词解释 (Glossary) 14 ---
+  - type: content
+    title: "附录 E：名词解释 (Glossary) 14"

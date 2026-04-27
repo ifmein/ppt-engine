@@ -1,0 +1,150 @@
+# ========================================
+# PPT 内容定义文件
+# 用 YAML 描述 PPT 内容, 渲染引擎负责出图
+# ========================================
+
+meta:
+  title: "2025 Jeep 品牌年度回顾"
+  author: "Jeep China"
+  subject: "年度总结报告"
+  layout: "LAYOUT_16x9"     # LAYOUT_16x9 / LAYOUT_4x3 / LAYOUT_WIDE
+
+# ── 主题配置 ──
+# 可以直接用预设配色名, 也可以手写颜色
+theme:
+  # preset: "midnight-executive"   # 预设: midnight-executive / forest-moss / coral-energy / warm-terracotta
+  # 手写配色优先级高于 preset
+  colors:
+    primary: "1E2761"       # 主色 - 深蓝
+    secondary: "CADCFC"     # 辅色 - 冰蓝
+    accent: "3B82F6"        # 强调色 - 亮蓝
+    white: "FFFFFF"
+    dark: "0D1B3E"
+    gray: "64748B"
+    light: "F0F4FF"
+    muted: "E2E8F0"         # 边框/分割线
+  font:
+    title: "Arial"
+    body: "Arial"
+
+# ── 幻灯片列表 ──
+slides:
+
+  # --- 封面 ---
+  - type: cover
+    title: "2025 Jeep 品牌年度回顾"
+    subtitle: "从产品到体验, 驱动品牌进化"
+    footer: "Jeep China Marketing Dept.  |  2025.04"
+
+  # --- 目录 ---
+  - type: toc
+    title: "内容概览"
+    items:
+      - num: "01"
+        title: "年度核心数据"
+        desc: "销量、市占率、品牌声量"
+      - num: "02"
+        title: "产品矩阵分析"
+        desc: "各车型表现与增长点"
+      - num: "03"
+        title: "营销战役回顾"
+        desc: "Q1-Q4 重点活动复盘"
+      - num: "04"
+        title: "2026 展望"
+        desc: "战略方向与目标"
+
+  # --- KPI 指标 ---
+  - type: kpi
+    title: "年度核心数据"
+    subtitle: "Key Performance Indicators"
+    columns: 4            # 一行几个卡片
+    items:
+      - value: "28.6 亿"
+        label: "全年营收"
+        unit: "CNY"
+      - value: "12.3 万"
+        label: "总销量"
+        unit: "台"
+      - value: "8.7%"
+        label: "市占率"
+        unit: "同比 +1.2%"
+      - value: "4.2 亿"
+        label: "品牌声量"
+        unit: "社交媒体曝光"
+
+  # --- 柱状图 ---
+  - type: chart
+    title: "季度销量趋势"
+    subtitle: "Quarterly Sales Trend"
+    chart:
+      type: bar                   # bar / line / pie
+      direction: col              # col (柱状) / bar (条形)
+      labels: ["Q1", "Q2", "Q3", "Q4"]
+      series:
+        - name: "牧马人"
+          values: [3200, 3800, 4100, 4500]
+        - name: "大切诺基"
+          values: [2800, 3100, 3500, 3900]
+        - name: "角斗士"
+          values: [1200, 1500, 1800, 2100]
+    sidebar:
+      show: true
+      label: "同比增幅"
+      value: "+26%"
+      desc: "全年总销量较去年增长 26%"
+
+  # --- 卡片列表 ---
+  - type: cards
+    title: "年度营销战役"
+    subtitle: "2025 Campaign Highlights"
+    columns: 2           # 网格列数
+    items:
+      - tag: "Q1"
+        title: "新春 Jeep 家宴"
+        result: "2.1亿曝光"
+        tag_color: "3B82F6"
+      - tag: "Q2"
+        title: "越野学院全国巡展"
+        result: "1.8万试驾"
+        tag_color: "10B981"
+      - tag: "Q3"
+        title: "Jeep 818 购车节"
+        result: "3200台订单"
+        tag_color: "F59E0B"
+      - tag: "Q4"
+        title: "年终 Jeep 巅峰盛典"
+        result: "4500万GMV"
+        tag_color: "EF4444"
+
+  # --- 数据表格 ---
+  - type: table
+    title: "车型销量对比"
+    subtitle: "Model Sales Comparison"
+    headers: ["车型", "Q1", "Q2", "Q3", "Q4", "全年"]
+    rows:
+      - ["牧马人", "3,200", "3,800", "4,100", "4,500", "15,600"]
+      - ["大切诺基", "2,800", "3,100", "3,500", "3,900", "13,300"]
+      - ["角斗士", "1,200", "1,500", "1,800", "2,100", "6,600"]
+    footer: ["合计", "7,200", "8,400", "9,400", "10,500", "35,500"]
+
+  # --- 多列内容页 (新增) ---
+  - type: columns
+    title: "2026 战略重点"
+    subtitle: "2026 Strategic Priorities"
+    columns: 3
+    items:
+      - icon: "🚀"
+        title: "电动化转型"
+        desc: "推出首款纯电 SUV, 布局新能源产品线, 目标 EV 占比 15%"
+      - icon: "🌍"
+        title: "全球化布局"
+        desc: "拓展东南亚及南美市场, 新增 20 个海外销售网点"
+      - icon: "💡"
+        title: "用户体验升级"
+        desc: "全新 APP 上线, 打通购车-用车-社交全链路服务"
+
+  # --- 尾页 ---
+  - type: ending
+    title: "THANK YOU"
+    subtitle: "2026 让我们继续引领越野传奇"
+    contact: "Jeep China  |  marketing@jeep.com.cn"
