@@ -74,4 +74,5 @@ function render(pres, s, C, font) {
   }
 }
 
-module.exports = { type: "quote", render };
+export const type = "quote";
+export { render };

@@ -5,10 +5,10 @@
  *  2. 手写 colors 对象覆盖预设
  *  3. 外部 themes/*.yaml 文件（Phase 2 扩展）
  */
-const { existsSync, readFileSync } = require("fs");
-const { resolve } = require("path");
-const { load } = require("js-yaml");
-const { PALETTES } = require("./palettes");
+import { existsSync, readFileSync, readdirSync } from "fs";
+import { resolve } from "path";
+import { load } from "js-yaml";
+import { PALETTES } from "./palettes.js";
 
 const DEFAULT_PRESET = "midnight-executive";
 
@@ -65,7 +65,6 @@ function listThemes(baseDir = process.cwd()) {
   const themesDir = resolve(baseDir, "themes");
   if (!existsSync(themesDir)) return builtin;
 
-  const { readdirSync } = require("fs");
   const external = readdirSync(themesDir)
     .filter((f) => f.endsWith(".yaml") || f.endsWith(".yml"))
     .map((f) => f.replace(/\.(yaml|yml)$/, ""));
@@ -73,4 +72,4 @@ function listThemes(baseDir = process.cwd()) {
   return [...new Set([...builtin, ...external])];
 }
 
-module.exports = { resolveTheme, listThemes, PALETTES };
+export { resolveTheme, listThemes, PALETTES };

@@ -2,15 +2,15 @@
  * 核心渲染引擎
  * 读取已解析的 YAML 文档，协调主题解析、校验、渲染、输出
  */
-const { readFileSync, mkdirSync } = require("fs");
-const { resolve, dirname, basename, extname } = require("path");
-const { load } = require("js-yaml");
-const pptxgen = require("pptxgenjs");
+import { readFileSync, mkdirSync } from "fs";
+import { resolve, dirname, basename, extname } from "path";
+import { load } from "js-yaml";
+import pptxgen from "pptxgenjs";
 
-const { resolveTheme } = require("./theme");
-const { validate } = require("./validate");
-const registry = require("./renderers/registry");
-const logger = require("./logger");
+import { resolveTheme } from "./theme/index.js";
+import { validate } from "./validate.js";
+import * as registry from "./renderers/registry.js";
+import * as logger from "./logger.js";
 
 /**
  * 从 YAML 文件路径生成 PPT
@@ -26,7 +26,7 @@ async function buildFromFile(yamlPath, opts = {}) {
   const baseDir = opts.baseDir || process.cwd();
 
   // 加载插件（每次 build 重新加载，支持 watch 模式）
-  registry.loadPlugins(baseDir);
+  await registry.loadPlugins(baseDir);
 
   // 读取 & 解析 YAML
   const raw = readFileSync(yamlPath, "utf-8");
@@ -105,4 +105,4 @@ async function buildFromFile(yamlPath, opts = {}) {
   };
 }
 
-module.exports = { buildFromFile };
+export { buildFromFile };

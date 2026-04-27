@@ -1,5 +1,5 @@
 /** 时间轴渲染器 */
-const { addSlideMeta } = require("./helpers");
+import { addSlideMeta } from "./helpers.js";
 
 function render(pres, s, C, font) {
   const sl = pres.addSlide();
@@ -50,4 +50,5 @@ function render(pres, s, C, font) {
   });
 }
 
-module.exports = { type: "timeline", render };
+export const type = "timeline";
+export { render };

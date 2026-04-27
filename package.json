@@ -3,6 +3,7 @@
   "version": "2.0.0",
   "description": "YAML 驱动 PPT 生成引擎",
   "main": "run.js",
+  "type": "module",
   "scripts": {
     "start": "bun run.js",
     "demo": "bun run.js content/demo.yaml",

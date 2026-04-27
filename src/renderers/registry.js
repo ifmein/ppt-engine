@@ -2,24 +2,24 @@
  * 渲染器注册表
  * 内置渲染器自动注册，同时支持从 plugins/ 目录加载外部插件
  */
-const { existsSync, readdirSync } = require("fs");
-const { resolve } = require("path");
-const logger = require("../logger");
+import { existsSync, readdirSync } from "fs";
+import { resolve } from "path";
+import * as logger from "../logger.js";
+
+import * as cover from "./cover.js";
+import * as toc from "./toc.js";
+import * as kpi from "./kpi.js";
+import * as chart from "./chart.js";
+import * as cards from "./cards.js";
+import * as table from "./table.js";
+import * as columns from "./columns.js";
+import * as transition from "./transition.js";
+import * as timeline from "./timeline.js";
+import * as content from "./content.js";
+import * as ending from "./ending.js";
 
 // 内置渲染器列表
-const BUILTIN = [
-  require("./cover"),
-  require("./toc"),
-  require("./kpi"),
-  require("./chart"),
-  require("./cards"),
-  require("./table"),
-  require("./columns"),
-  require("./transition"),
-  require("./timeline"),
-  require("./content"),
-  require("./ending"),
-];
+const BUILTIN = [cover, toc, kpi, chart, cards, table, columns, transition, timeline, content, ending];
 
 const _registry = new Map();
 
@@ -33,18 +33,18 @@ for (const mod of BUILTIN) {
  * 每个插件文件需导出 { type: string, render: Function }
  * @param {string} baseDir - 项目根目录
  */
-function loadPlugins(baseDir = process.cwd()) {
+async function loadPlugins(baseDir = process.cwd()) {
   const pluginsDir = resolve(baseDir, "plugins");
   if (!existsSync(pluginsDir)) return;
 
   const files = readdirSync(pluginsDir).filter(
-    (f) => (f.endsWith(".js") || f.endsWith(".cjs")) && f !== "README.md"
+    (f) => f.endsWith(".js") && f !== "README.md"
   );
 
   for (const file of files) {
     const filePath = resolve(pluginsDir, file);
     try {
-      const plugin = require(filePath);
+      const plugin = await import(filePath);
       if (!plugin.type || typeof plugin.render !== "function") {
         logger.warn(`插件 ${file} 格式错误，需导出 { type, render }`);
         continue;
@@ -83,4 +83,4 @@ function register(type, renderFn) {
   _registry.set(type, renderFn);
 }
 
-module.exports = { loadPlugins, get, listTypes, register };
+export { loadPlugins, get, listTypes, register };

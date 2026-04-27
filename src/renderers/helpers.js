@@ -66,4 +66,4 @@ function addSlideMeta(sl, pres, slideDef, C, font) {
   }
 }
 
-module.exports = { addSlideMeta };
+export { addSlideMeta };

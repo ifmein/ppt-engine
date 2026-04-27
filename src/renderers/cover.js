@@ -61,4 +61,5 @@ function render(pres, s, C, font) {
   }
 }
 
-module.exports = { type: "cover", render };
+export const type = "cover";
+export { render };

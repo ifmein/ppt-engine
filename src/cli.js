@@ -16,16 +16,17 @@
  *   bun run.js --version                              版本号
  *   bun run.js --help                                 帮助
  */
-const { existsSync, statSync } = require("fs");
-const { execSync } = require("child_process");
-const { resolve } = require("path");
+import { existsSync, statSync, readFileSync } from "fs";
+import { execSync } from "child_process";
+import { resolve } from "path";
 
-const logger = require("./logger");
-const registry = require("./renderers/registry");
-const { listThemes } = require("./theme");
-const { buildFromFile } = require("./engine");
-
-const pkg = require("../package.json");
+import * as logger from "./logger.js";
+import * as registry from "./renderers/registry.js";
+import { listThemes } from "./theme/index.js";
+import { buildFromFile } from "./engine.js";
+import { validate } from "./validate.js";
+import { load } from "js-yaml";
+import pkg from "../package.json";
 
 function printHelp() {
   console.log(`
@@ -71,7 +72,7 @@ async function main() {
     process.exit(0);
   }
   if (args.includes("--list-types")) {
-    registry.loadPlugins(process.cwd());
+    await registry.loadPlugins(process.cwd());
     const types = registry.listTypes();
     console.log(`已注册 slide 类型 (${types.length}):\n  ${types.join("\n  ")}`);
     process.exit(0);
@@ -100,10 +101,7 @@ async function main() {
 
   // 仅校验
   if (validateOnly) {
-    const { load } = require("js-yaml");
-    const { readFileSync } = require("fs");
-    const { validate } = require("./validate");
-    registry.loadPlugins(process.cwd());
+    await registry.loadPlugins(process.cwd());
     const doc = load(readFileSync(yamlPath, "utf-8"));
     const { valid, errors, warnings } = validate(doc, registry.listTypes());
     for (const w of warnings) logger.warn(w);

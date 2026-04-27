@@ -72,4 +72,4 @@ function validate(doc, registeredTypes = [], opts = {}) {
   };
 }
 
-module.exports = { validate };
+export { validate };

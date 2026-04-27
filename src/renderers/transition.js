@@ -69,4 +69,5 @@ function render(pres, s, C, font) {
   }
 }
 
-module.exports = { type: "transition", render };
+export const type = "transition";
+export { render };

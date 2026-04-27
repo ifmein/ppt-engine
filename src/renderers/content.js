@@ -1,5 +1,5 @@
 /** 通用内容页渲染器 */
-const { addSlideMeta } = require("./helpers");
+import { addSlideMeta } from "./helpers.js";
 
 function render(pres, s, C, font) {
   const sl = pres.addSlide();
@@ -24,4 +24,5 @@ function render(pres, s, C, font) {
   });
 }
 
-module.exports = { type: "content", render };
+export const type = "content";
+export { render };

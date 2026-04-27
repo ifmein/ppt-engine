@@ -60,4 +60,5 @@ function render(pres, s, C, font) {
   }
 }
 
-module.exports = { type: "ending", render };
+export const type = "ending";
+export { render };

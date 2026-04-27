@@ -65,4 +65,4 @@ const PALETTES = {
   },
 };
 
-module.exports = { PALETTES };
+export { PALETTES };

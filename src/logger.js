@@ -29,4 +29,4 @@ function success(...args) {
   if (level !== "quiet") console.log("✅", ...args);
 }
 
-module.exports = { setLevel, info, debug, warn, error, success };
+export { setLevel, info, debug, warn, error, success };
