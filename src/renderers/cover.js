@@ -1,4 +1,6 @@
 /** 封面页渲染器 */
+import { addVisualSlot } from "./helpers.js";
+
 function render(pres, s, C, font) {
   const sl = pres.addSlide();
   const layout = s.layout?.cover || {};
@@ -30,6 +32,27 @@ function render(pres, s, C, font) {
     h: layout.lineH ?? 0.05,
     fill: { color: layout.lineColor || C.accent },
   });
+
+  addVisualSlot(
+    sl,
+    pres,
+    s.heroImage,
+    {
+      x: layout.heroImageX ?? 6.15,
+      y: layout.heroImageY ?? 0.9,
+      w: layout.heroImageW ?? 2.75,
+      h: layout.heroImageH ?? 3.5,
+    },
+    C,
+    font,
+    {
+      placeholderLabel: "HERO IMAGE",
+      fillColor: layout.heroPlaceholderFill || C.light,
+      lineColor: layout.heroPlaceholderLine || C.secondary,
+      labelColor: layout.heroPlaceholderLabelColor || C.gray,
+      textColor: layout.heroPlaceholderTextColor || C.dark,
+    }
+  );
 
   sl.addText(s.title, {
     x: layout.titleX ?? 1.2,

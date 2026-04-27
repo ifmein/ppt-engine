@@ -2,6 +2,85 @@
  * 共享渲染辅助函数
  */
 
+function normalizeVisualBox(visual = {}, fallbackBox = {}) {
+  return {
+    x: visual.x ?? fallbackBox.x ?? 0,
+    y: visual.y ?? fallbackBox.y ?? 0,
+    w: visual.w ?? fallbackBox.w ?? 1,
+    h: visual.h ?? fallbackBox.h ?? 1,
+  };
+}
+
+function renderVisualPlaceholder(sl, pres, visual, box, C, font, opts = {}) {
+  const label = visual.placeholderLabel || opts.placeholderLabel || "IMAGE PLACEHOLDER";
+  const description =
+    (typeof visual.placeholder === "string" && visual.placeholder.trim()) || opts.fallbackText || "Image unavailable";
+
+  sl.addShape(pres.shapes.ROUNDED_RECTANGLE, {
+    x: box.x,
+    y: box.y,
+    w: box.w,
+    h: box.h,
+    rectRadius: 0.05,
+    fill: { color: opts.fillColor || C.light },
+    line: { color: opts.lineColor || C.muted, width: opts.lineWidth ?? 0.8 },
+  });
+
+  sl.addText(label, {
+    x: box.x + 0.16,
+    y: box.y + 0.12,
+    w: Math.max(0.4, box.w - 0.32),
+    h: 0.22,
+    fontSize: visual.placeholderLabelFontSize ?? 8,
+    fontFace: font.body || "Arial",
+    color: opts.labelColor || C.gray,
+    bold: true,
+    align: "left",
+    valign: "middle",
+    margin: 0,
+  });
+
+  sl.addText(description, {
+    x: box.x + 0.16,
+    y: box.y + 0.44,
+    w: Math.max(0.4, box.w - 0.32),
+    h: Math.max(0.3, box.h - 0.56),
+    fontSize: visual.placeholderFontSize ?? opts.fontSize ?? 10.5,
+    fontFace: font.body || "Arial",
+    color: opts.textColor || C.dark,
+    align: "left",
+    valign: "mid",
+    margin: 0,
+    breakLine: false,
+    fit: "shrink",
+    lineSpacingMultiple: 1.2,
+  });
+}
+
+function addVisualSlot(sl, pres, visual, fallbackBox, C, font = {}, opts = {}) {
+  if (!visual || typeof visual !== "object" || Array.isArray(visual)) return null;
+
+  const box = normalizeVisualBox(visual, fallbackBox);
+  const src = visual.path || visual.src;
+  const hasPlaceholder = typeof visual.placeholder === "string" && visual.placeholder.trim();
+  const hasRemoteSrc = typeof src === "string" && /^https?:\/\//i.test(src);
+
+  if (src && !hasRemoteSrc) {
+    sl.addImage({ path: src, x: box.x, y: box.y, w: box.w, h: box.h });
+    return "image";
+  }
+
+  if (hasPlaceholder || hasRemoteSrc) {
+    const fallbackText = hasPlaceholder
+      ? visual.placeholder.trim()
+      : opts.unsupportedText || `Remote image URLs are not supported directly\n${src}`;
+    renderVisualPlaceholder(sl, pres, { ...visual, placeholder: fallbackText }, box, C, font, opts);
+    return "placeholder";
+  }
+
+  return null;
+}
+
 /**
  * 在幻灯片顶部添加标题、副标题、装饰条
  */
@@ -117,7 +196,7 @@ function addCard(sl, pres, opts) {
     sl.addShape(pres.shapes.RECTANGLE, {
       x,
       y: y + (opts.accentBarInsetY ?? 0.2),
-      w: (opts.accentBarW ?? 0.05),
+      w: opts.accentBarW ?? 0.05,
       h: h - (opts.accentBarInsetY ?? 0.2) * 2,
       fill: { color: accentColor },
     });
@@ -144,4 +223,4 @@ function addAccentBar(sl, pres, C, x, y, w, h) {
   });
 }
 
-export { addSlideMeta, addCard, addAccentBar };
+export { addSlideMeta, addCard, addAccentBar, addVisualSlot };

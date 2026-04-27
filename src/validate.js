@@ -6,6 +6,44 @@
 const REQUIRED_META_FIELDS = ["title"];
 const VALID_LAYOUTS = ["LAYOUT_16x9", "LAYOUT_4x3", "LAYOUT_WIDE"];
 
+function validateVisualField(slide, idx, fieldName, errors) {
+  const value = slide[fieldName];
+  if (value === undefined) return;
+
+  if (!value || typeof value !== "object" || Array.isArray(value)) {
+    errors.push(`slides[${idx}]: ${fieldName} 必须是对象`);
+    return;
+  }
+
+  const hasPath = typeof value.path === "string" && value.path.trim();
+  const hasSrc = typeof value.src === "string" && value.src.trim();
+  const hasPlaceholder = typeof value.placeholder === "string" && value.placeholder.trim();
+
+  if (!hasPath && !hasSrc && !hasPlaceholder) {
+    errors.push(`slides[${idx}]: ${fieldName} 至少需要 path、src、placeholder 之一`);
+  }
+
+  if (value.path !== undefined && typeof value.path !== "string") {
+    errors.push(`slides[${idx}]: ${fieldName}.path 必须是字符串`);
+  }
+
+  if (value.src !== undefined && typeof value.src !== "string") {
+    errors.push(`slides[${idx}]: ${fieldName}.src 必须是字符串`);
+  }
+
+  if (value.placeholder !== undefined) {
+    if (typeof value.placeholder !== "string" || !value.placeholder.trim()) {
+      errors.push(`slides[${idx}]: ${fieldName}.placeholder 必须是非空字符串`);
+    }
+  }
+
+  for (const key of ["x", "y", "w", "h"]) {
+    if (value[key] !== undefined && typeof value[key] !== "number") {
+      errors.push(`slides[${idx}]: ${fieldName}.${key} 必须是数值`);
+    }
+  }
+}
+
 /**
  * 校验文档结构
  * @param {object} doc - 解析后的 YAML 对象
@@ -69,6 +107,9 @@ function validate(doc, registeredTypes = [], _opts = {}) {
       ) {
         errors.push(`slides[${idx}]: layout 必须是对象`);
       }
+
+      validateVisualField(slide, idx, "heroImage", errors);
+      validateVisualField(slide, idx, "image", errors);
     });
   }
 

@@ -60,4 +60,40 @@ describe("validate", () => {
     expect(valid).toBe(false);
     expect(errors.some((e) => e.includes("layout"))).toBe(true);
   });
+
+  it("content.image 支持 placeholder 作为图片替代", () => {
+    const doc = {
+      meta: { title: "测试" },
+      slides: [
+        {
+          type: "content",
+          title: "T",
+          image: { placeholder: "此处预期是一张架构图" },
+        },
+      ],
+    };
+    const { valid, errors } = validate(doc, ALL_TYPES);
+    expect(valid).toBe(true);
+    expect(errors).toHaveLength(0);
+  });
+
+  it("heroImage 至少需要 path src placeholder 之一", () => {
+    const doc = {
+      meta: { title: "测试" },
+      slides: [{ type: "cover", title: "封面", heroImage: {} }],
+    };
+    const { valid, errors } = validate(doc, ALL_TYPES);
+    expect(valid).toBe(false);
+    expect(errors.some((e) => e.includes("heroImage") && e.includes("placeholder"))).toBe(true);
+  });
+
+  it("image.placeholder 必须是非空字符串", () => {
+    const doc = {
+      meta: { title: "测试" },
+      slides: [{ type: "content", title: "T", image: { placeholder: "" } }],
+    };
+    const { valid, errors } = validate(doc, ALL_TYPES);
+    expect(valid).toBe(false);
+    expect(errors.some((e) => e.includes("image.placeholder"))).toBe(true);
+  });
 });
