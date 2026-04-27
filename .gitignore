@@ -2,4 +2,6 @@ node_modules
 *.zip
 *.otf
 *.ttf
+*.pptx
 .worktrees/
+.DS_Store

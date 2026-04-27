@@ -80,6 +80,9 @@ slides:
   title: "主标题"
   subtitle: "副标题"
   footer: "页脚文字"
+  heroImage: # 可选：内置视觉槽位
+    path: "./assets/cover-hero.png" # 或 src
+    # placeholder: "无图时可用描述性占位文案"
 ```
 
 #### toc — 目录页
@@ -119,6 +122,9 @@ slides:
   items:
     - "要点一"
     - "要点二"
+  image: # 可选：内置视觉槽位
+    path: "./assets/architecture.png" # 或 src
+    # placeholder: "无图时可用描述性占位文案"
 ```
 
 `content.items` 必须是字符串数组（`string[]`），上面的写法是正确的。
@@ -167,6 +173,9 @@ slides:
       desc: "描述文字"
       tag: "标签"
       tag_color: "1E88E5" # 可选，不带 #
+      image: # 可选：缩略图槽位
+        path: "./assets/card-thumb.png"
+        # placeholder: "无图时描述期望画面"
 ```
 
 #### table — 数据表格
@@ -187,9 +196,14 @@ slides:
 - type: columns
   title: "多列布局"
   items:
-    - icon: "🚀"
+    - icon: "🚀" # 或用 image 替代 icon（二选一，image 优先）
       title: "列标题"
       desc: "列内容描述"
+    - image: # 用图片替代 emoji 图标
+        path: "./assets/feature-icon.png"
+        # placeholder: "图标待提供"
+      title: "另一列"
+      desc: "用图片作为列头图标"
 ```
 
 #### timeline — 水平时间轴
@@ -267,9 +281,11 @@ slides:
 
 ### 图片使用说明
 
-- 目前图片能力主要通过 `rich-content` 和 `freeform` 两种插件页型提供，不是所有内置 slide 都支持直接插图。
+- 内置图片能力：`cover.heroImage` 与 `content.image` 已支持本地图片与文字占位块。
+- 插件图片能力：`rich-content` 与 `freeform` 仍是复杂图文排版的首选。
 - 图片请优先使用本地文件路径，写在 `path` 或 `src` 字段。
-- 当前实现不支持 `http(s)` 直链图片；如传入网络 URL，`rich-content` 会显示提示文本，`freeform` 会报渲染警告。
+- 对内置 `cover.heroImage`/`content.image`：传入 `http(s)` URL 时会自动降级成占位块提示，不直接拉取远程图片。
+- 对插件页型：`rich-content` 传入 URL 会显示提示文本，`freeform` 会报渲染警告。
 - 需要“正文自然流 + 插图”时优先用 `rich-content`；需要海报式、拼贴式、精确坐标布局时优先用 `freeform`。
 
 #### ending — 尾页

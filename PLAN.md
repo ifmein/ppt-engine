@@ -12,10 +12,19 @@
 
 ## Current State
 
-- 内置页型目前没有统一的图片能力。
+- 内置页型已具备统一视觉槽位能力：`cover.heroImage` 与 `content.image`。
 - 插件页型已经证明图片渲染可行：`rich-content` 和 `freeform` 都使用了 `addImage`。
-- 当前行为对远程图片 URL 不统一，因此第一阶段只支持本地文件路径。
-- 校验层目前较宽松，可以逐步增加图片字段的结构校验而不破坏现有内容。
+- 当前行为已统一：本地路径渲染图片，远程 URL 自动降级为文字占位块。
+- 校验层已支持图片字段结构校验（`path/src/placeholder`、`x/y/w/h`、非空占位文本）。
+
+## Status
+
+- Phase 1 已完成
+- Phase 2 已完成
+- Phase 3 已完成
+- Phase 4 已完成
+- Follow-up A: `cards` items[].image 已完成
+- Follow-up B: `columns` item.image 已完成
 
 ## Scope
 
@@ -133,7 +142,7 @@
 
 - 读取 `path` / `src`
 - 读取 `placeholder`
-- 拒绝 `http(s)` URL，并给出明确错误或警告
+- 对 `http(s)` URL 统一降级为占位块提示
 - 合并默认尺寸和调用方传入布局
 - 在无图时渲染占位块与描述文字
 - 封装 `sl.addImage(...)`
@@ -154,6 +163,12 @@ addVisualSlot(sl, pres, visual, fallbackBox, theme);
 - 若 `content.image` 存在，则必须是对象，且至少包含 `path`、`src`、`placeholder` 之一
 - 若 `cover.heroImage` 存在，则必须是对象，且至少包含 `path`、`src`、`placeholder` 之一
 - 若提供 `x/y/w/h`，则应为数值
+
+当前实现已对齐为：
+
+- `content.image` 与 `cover.heroImage` 都要求至少包含 `path`、`src`、`placeholder` 之一
+- `placeholder` 必须为非空字符串（若提供）
+- `path/src` 若提供必须是字符串
 
 补充约束：
 
@@ -219,7 +234,7 @@ addVisualSlot(sl, pres, visual, fallbackBox, theme);
 - `content` 可通过 `image.path` 渲染单张本地图片，并保持正文可读
 - `cover` 与 `content` 在未提供图片但提供 `placeholder` 时，可渲染稳定的文字占位块
 - 不带图片字段的现有 YAML 行为不变
-- 远程 URL 输入会得到一致的拒绝行为
+- 远程 URL 输入会得到一致的占位降级行为
 - `bun test` 与 `bun run lint` 全部通过
 
 ## Risks
@@ -231,10 +246,8 @@ addVisualSlot(sl, pres, visual, fallbackBox, theme);
 
 ## Follow-up Options
 
-第一阶段稳定后，再评估以下扩展：
-
-- 为 `cards` 增加 `items[].image`
-- 为 `columns` 增加图标与图片二选一能力
-- 为 `cover` 增加 `backgroundImage`
-- 为图片增加 `fit: contain | cover` 等更细粒度控制
-- 为占位块增加 `label`、`tone`、`icon` 等视觉配置
+- [x] 为 `cards` 增加 `items[].image`
+- [x] 为 `columns` 增加图标与图片二选一能力
+- [ ] 为 `cover` 增加 `backgroundImage`
+- [ ] 为图片增加 `fit: contain | cover` 等更细粒度控制
+- [ ] 为占位块增加 `label`、`tone`、`icon` 等视觉配置

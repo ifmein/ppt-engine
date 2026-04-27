@@ -54,22 +54,22 @@ slides:
 
 ## Slide 类型
 
-| 类型           | 说明                                           |
-| -------------- | ---------------------------------------------- |
-| `cover`        | 封面页，深色背景 + 大标题                      |
-| `toc`          | 目录页，编号圆圈 + 章节列表                    |
-| `kpi`          | KPI 指标卡片，支持多列                         |
-| `chart`        | 图表页（bar / line / pie），无数据时降级为文本 |
-| `cards`        | 卡片列表，支持标签和自定义颜色                 |
-| `table`        | 数据表格，斑马纹 + 可选合计行                  |
-| `columns`      | 多列内容，支持 emoji 图标                      |
-| `transition`   | 转场页，全色背景 + 章节标题                    |
-| `timeline`     | 水平时间轴，节点圆圈 + 标签                    |
-| `content`      | 通用内容页，左对齐文本列表                     |
-| `ending`       | 尾页，深色背景 + 联系方式                      |
-| `quote`        | 引言页（插件），大字引用 + 来源                |
-| `rich-content` | 富文本页（插件），支持标题/段落/列表/代码块    |
-| `freeform`     | 自由布局页（插件），按 blocks 绝对坐标绘制     |
+| 类型           | 说明                                                 |
+| -------------- | ---------------------------------------------------- |
+| `cover`        | 封面页，深色背景 + 大标题，支持 `heroImage`          |
+| `toc`          | 目录页，编号圆圈 + 章节列表                          |
+| `kpi`          | KPI 指标卡片，支持多列                               |
+| `chart`        | 图表页（bar / line / pie），无数据时降级为文本       |
+| `cards`        | 卡片列表，支持标签和自定义颜色，支持 `items[].image` |
+| `table`        | 数据表格，斑马纹 + 可选合计行                        |
+| `columns`      | 多列内容，支持 emoji 图标或 `items[].image`          |
+| `transition`   | 转场页，全色背景 + 章节标题                          |
+| `timeline`     | 水平时间轴，节点圆圈 + 标签                          |
+| `content`      | 通用内容页，左对齐文本列表，支持 `image`             |
+| `ending`       | 尾页，深色背景 + 联系方式                            |
+| `quote`        | 引言页（插件），大字引用 + 来源                      |
+| `rich-content` | 富文本页（插件），支持标题/段落/列表/代码块          |
+| `freeform`     | 自由布局页（插件），按 blocks 绝对坐标绘制           |
 
 ## 排版扩展
 
@@ -92,6 +92,41 @@ slides:
       fontSize: 16
   items:
     - "这一页完全不使用模板头部"
+```
+
+## 图片与占位符
+
+`cover` 和 `content` 内置支持视觉槽位字段：
+
+- `cover.heroImage`
+- `content.image`
+- `cards.items[].image`
+- `columns.items[].image`
+
+前两者都支持以下规则：
+
+- 至少提供 `path`、`src`、`placeholder` 三者之一
+- 提供本地 `path/src` 时，渲染真实图片
+- 仅提供 `placeholder` 时，渲染文字占位块
+- 提供远程 `http(s)` URL 时，自动降级为占位块提示（不会直接拉取远程图片）
+
+`cards.items[].image` 和 `columns.items[].image` 同样支持 `path/placeholder`，规则一致；`columns` 中 `item.image` 与 `item.icon` 二选一，优先使用 `image`。
+
+示例：
+
+```yaml
+- type: cover
+  title: "季度业务回顾"
+  heroImage:
+    placeholder: "建议使用一张团队围绕大屏讨论业务数据的横版照片。"
+
+- type: content
+  title: "产品架构"
+  items:
+    - "统一数据入口"
+    - "模块化渲染管线"
+  image:
+    placeholder: "此处预期是一张系统架构图，中心为引擎，两侧分别是 YAML 输入与 PPT 输出。"
 ```
 
 ## 内置主题

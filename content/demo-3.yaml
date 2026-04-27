@@ -1,0 +1,155 @@
+# ========================================
+# demo-3 — 叙事故事型排版
+# 主题: coral-energy  节奏感强，转场 + 引言驱动
+# ========================================
+
+meta:
+  title: "2025 Jeep 品牌年度回顾 · 故事版"
+  author: "Jeep China"
+  subject: "品牌故事报告"
+  layout: "LAYOUT_16x9"
+
+theme:
+  preset: "forest-moss"
+  colors:
+    dark: "064E3B" # 深翡翠绿，覆盖 preset 默认 dark
+  font:
+    title: "Arial"
+    body: "Arial"
+
+slides:
+  # --- 封面 ---
+  - type: cover
+    title: "越野本色，2025"
+    subtitle: "一年的路，一年的故事"
+    footer: "Jeep China  |  2025.04"
+
+  # --- 品牌引言 ---
+  - type: quote
+    quote: "越野精神不是征服自然，而是与自然共舞。真正的探险者，既有勇往直前的力量，也有敬畏大地的智慧。"
+    author: "— Jeep 品牌理念"
+
+  # --- 章节一转场 ---
+  - type: transition
+    title: "第一章"
+    subtitle: "我们走了多远"
+
+  # --- 年度成绩 ---
+  - type: content
+    title: "2025 年，我们交出这份答卷"
+    subtitle: "Full-Year Highlights"
+    items:
+      - "全年总销量 35,500 台，同比增长 26%"
+      - "品牌营收突破 28.6 亿元，创历史新高"
+      - "细分市场占有率 8.7%，同比提升 1.2 个百分点"
+      - "四季度单季销量首次突破 10,000 台"
+      - "品牌好感度 NPS 达 92%，同比 +7 ppt"
+
+  # --- 车型亮点 ---
+  - type: columns
+    title: "三款主力车型，各有突破"
+    subtitle: "Model Highlights"
+    columns: 3
+    items:
+      - icon: "🏔️"
+        title: "牧马人"
+        desc: "全年 15,600 台，同比 +22%。硬派越野标杆，年度销冠，Q4 创单季历史峰值"
+      - icon: "🚙"
+        title: "大切诺基"
+        desc: "全年 13,300 台，同比 +18%。豪华越野口碑持续提升，L 版限量发售即告罄"
+      - icon: "🛻"
+        title: "角斗士"
+        desc: "全年 6,600 台，同比 +44%。皮卡品类高速增长，年轻化用户占比达 61%"
+
+  # --- 章节二转场 ---
+  - type: transition
+    title: "第二章"
+    subtitle: "我们做了什么"
+
+  # --- 四大战役 ---
+  - type: cards
+    title: "四大营销战役"
+    subtitle: "2025 Campaign Highlights"
+    columns: 2
+    items:
+      - tag: "Q1 · 新春"
+        title: "Jeep 家宴"
+        desc: "以「家」为情感纽带，联动全国经销商，打造节日仪式感营销"
+        result: "2.1 亿曝光"
+        tag_color: "EF4444"
+      - tag: "Q2 · 春夏"
+        title: "越野学院巡展"
+        desc: "18 座城市、60 场线下越野体验课，精准触达硬核越野人群"
+        result: "1.8 万试驾"
+        tag_color: "F97316"
+      - tag: "Q3 · 夏末"
+        title: "Jeep 818 购车节"
+        desc: "电商 + 直播双渠道发力，单日订单创历史纪录"
+        result: "3,200 台订单"
+        tag_color: "EAB308"
+      - tag: "Q4 · 年终"
+        title: "巅峰盛典"
+        desc: "线上晚会 + 限时秒杀，全年收官战，拉升品牌热度至年度峰值"
+        result: "4,500 万 GMV"
+        tag_color: "8B5CF6"
+
+  # --- 品牌声量 ---
+  - type: content
+    title: "品牌声量，全年突破"
+    subtitle: "Brand Voice 2025"
+    items:
+      - "社交媒体总曝光 4.2 亿次，同比增长 58%"
+      - "互动总量 1,280 万，微博 / 抖音 / 小红书三端齐发"
+      - "KOL 合作 320 位，内容自然传播率 73%"
+      - "用户 UGC 内容超过 18 万条，#Jeep越野挑战# 话题登顶热榜"
+
+  # --- 章节三转场 ---
+  - type: transition
+    title: "第三章"
+    subtitle: "我们去向何方"
+
+  # --- 2026 战略 ---
+  - type: columns
+    title: "2026 三大战略方向"
+    subtitle: "Strategic Priorities"
+    columns: 3
+    items:
+      - icon: "⚡"
+        title: "电动化"
+        desc: "推出首款纯电 SUV，布局新能源产品线，目标 EV 销量占比 15%"
+      - icon: "🌏"
+        title: "全球化"
+        desc: "拓展东南亚及南美市场，新增 20 个海外销售网点，出口量翻倍"
+      - icon: "💎"
+        title: "体验升级"
+        desc: "全新 APP 上线，打通购车-用车-社交全链路，NPS 目标突破 95%"
+
+  # --- 2026 目标 ---
+  - type: kpi
+    title: "2026 目标"
+    subtitle: "Next Year Ambition"
+    columns: 4
+    items:
+      - value: "4.2 万"
+        label: "销量目标"
+        unit: "+18%"
+      - value: "35 亿"
+        label: "营收目标"
+        unit: "CNY"
+      - value: "15%"
+        label: "EV 渗透率"
+        unit: "首款纯电 SUV"
+      - value: "20+"
+        label: "新增海外网点"
+        unit: "东南亚 / 南美"
+
+  # --- 结语引言 ---
+  - type: quote
+    quote: "路，永远比终点更值得期待。2026，我们继续出发。"
+    author: "— Jeep China，2025 年报"
+
+  # --- 尾页 ---
+  - type: ending
+    title: "THANK YOU"
+    subtitle: "2026 让我们继续引领越野传奇"
+    contact: "Jeep China  |  marketing@jeep.com.cn"

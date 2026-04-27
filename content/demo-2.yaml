@@ -1,0 +1,147 @@
+# ========================================
+# demo-2 — 数据驱动型排版
+# 主题: ocean-gradient  重 KPI / 图表 / 时间轴
+# ========================================
+
+meta:
+  title: "2025 Jeep 品牌年度回顾 · 数据版"
+  author: "Jeep China"
+  subject: "年度数据报告"
+  layout: "LAYOUT_16x9"
+
+theme:
+  preset: "warm-terracotta"
+  colors:
+    dark: "78350F" # 深琥珀棕，覆盖 preset 默认 dark
+  font:
+    title: "Arial"
+    body: "Arial"
+
+slides:
+  # --- 封面 ---
+  - type: cover
+    title: "2025 Jeep 数据年报"
+    subtitle: "数字背后的品牌力量"
+    footer: "Jeep China  |  2025.04"
+
+  # --- 核心 KPI 总览 ---
+  - type: kpi
+    title: "年度核心指标"
+    subtitle: "Full-Year KPIs"
+    columns: 4
+    items:
+      - value: "35,500"
+        label: "全年总销量"
+        unit: "台"
+      - value: "28.6 亿"
+        label: "品牌营收"
+        unit: "CNY"
+      - value: "8.7%"
+        label: "细分市场占有率"
+        unit: "同比 +1.2 ppt"
+      - value: "+26%"
+        label: "同比增长"
+        unit: "vs 2024"
+
+  # --- 季度趋势 ---
+  - type: chart
+    title: "季度销量趋势"
+    subtitle: "Quarterly Volume by Model"
+    chart:
+      type: bar
+      direction: col
+      labels: ["Q1", "Q2", "Q3", "Q4"]
+      series:
+        - name: "牧马人"
+          values: [3200, 3800, 4100, 4500]
+        - name: "大切诺基"
+          values: [2800, 3100, 3500, 3900]
+        - name: "角斗士"
+          values: [1200, 1500, 1800, 2100]
+    sidebar:
+      show: true
+      label: "全年最佳"
+      value: "Q4"
+      desc: "四季度单季销量首破万台"
+
+  # --- 车型明细表 ---
+  - type: table
+    title: "各车型销量明细"
+    subtitle: "Model Breakdown"
+    headers: ["车型", "Q1", "Q2", "Q3", "Q4", "全年合计", "同比"]
+    rows:
+      - ["牧马人 Wrangler", "3,200", "3,800", "4,100", "4,500", "15,600", "+22%"]
+      - ["大切诺基 Grand Cherokee", "2,800", "3,100", "3,500", "3,900", "13,300", "+18%"]
+      - ["角斗士 Gladiator", "1,200", "1,500", "1,800", "2,100", "6,600", "+44%"]
+    footer: ["合计", "7,200", "8,400", "9,400", "10,500", "35,500", "+26%"]
+
+  # --- 月度折线图 ---
+  - type: chart
+    title: "月度销量走势"
+    subtitle: "Monthly Sales Trend"
+    chart:
+      type: line
+      labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+      series:
+        - name: "2025 实际"
+          values: [2100, 1800, 3300, 2600, 2800, 2990, 2800, 3200, 3400, 3200, 3500, 3800]
+        - name: "2024 基准"
+          values: [1700, 1500, 2600, 2100, 2200, 2400, 2200, 2500, 2700, 2500, 2700, 3000]
+    sidebar:
+      show: true
+      label: "峰值月"
+      value: "12 月"
+      desc: "连续 5 个月同比正增长"
+
+  # --- 品牌声量 KPI ---
+  - type: kpi
+    title: "品牌声量指标"
+    subtitle: "Brand Awareness & Engagement"
+    columns: 3
+    items:
+      - value: "4.2 亿"
+        label: "社交媒体总曝光"
+        unit: "次"
+      - value: "1,280 万"
+        label: "互动总量"
+        unit: "点赞 + 评论 + 转发"
+      - value: "92%"
+        label: "品牌好感度"
+        unit: "NPS +7 ppt"
+
+  # --- 全年大事记时间轴 ---
+  - type: timeline
+    title: "2025 品牌大事记"
+    subtitle: "Key Milestones"
+    items:
+      - "1月 新春 Jeep 家宴上线，2.1 亿社媒曝光"
+      - "3月 上海车展首发大切诺基 L 限量版"
+      - "5月 越野学院全国巡展启动，覆盖 18 座城市"
+      - "8月 Jeep 818 购车节，单日订单突破 3,200 台"
+      - "10月 广州车展发布首款纯电概念车"
+      - "12月 年终巅峰盛典，全年 GMV 突破 4,500 万"
+
+  # --- 战略展望 KPI ---
+  - type: kpi
+    title: "2026 目标设定"
+    subtitle: "Next Year Targets"
+    columns: 4
+    items:
+      - value: "4.2 万"
+        label: "销量目标"
+        unit: "+18%"
+      - value: "35 亿"
+        label: "营收目标"
+        unit: "CNY"
+      - value: "15%"
+        label: "EV 渗透率"
+        unit: "首款纯电 SUV 上市"
+      - value: "20+"
+        label: "新增海外网点"
+        unit: "东南亚 / 南美"
+
+  # --- 尾页 ---
+  - type: ending
+    title: "数据驱动，持续增长"
+    subtitle: "2026 Jeep 向前"
+    contact: "Jeep China  |  marketing@jeep.com.cn"

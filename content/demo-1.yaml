@@ -154,6 +154,21 @@ slides:
         title: "用户体验升级"
         desc: "全新 APP 上线, 打通购车-用车-社交全链路服务"
 
+  # --- 内置 content + 图片占位块示例 ---
+  - type: content
+    title: "核心架构示意"
+    subtitle: "无合适图片时可使用 placeholder"
+    items:
+      - "统一配置入口：YAML 驱动渲染流程"
+      - "渲染器分层：内置类型 + 插件类型"
+      - "校验策略：结构校验 + 友好告警"
+    image:
+      placeholder: "此处建议放置一张架构图：中间为 engine，左侧为 content/theme 输入，右侧为 output.pptx 输出。"
+      x: 6.6
+      y: 1.6
+      w: 2.5
+      h: 2.7
+
   # --- 引言页 (quote 插件演示) ---
   - type: quote
     quote: "越野精神不是征服自然，而是与自然共舞。真正的探险者，既有勇往直前的力量，也有敬畏大地的智慧。"

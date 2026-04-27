@@ -1,5 +1,5 @@
 /** 卡片列表渲染器 */
-import { addSlideMeta } from "./helpers.js";
+import { addSlideMeta, addVisualSlot } from "./helpers.js";
 
 function render(pres, s, C, font) {
   const sl = pres.addSlide();
@@ -22,6 +22,16 @@ function render(pres, s, C, font) {
     const row = Math.floor(i / cols);
     const x = startX + col * (cardW + gapX);
     const y = startY + row * rowStep;
+
+    const hasItemImage = !!(
+      item.image &&
+      typeof item.image === "object" &&
+      !Array.isArray(item.image) &&
+      (item.image.path || item.image.src || item.image.placeholder)
+    );
+    const imgW = hasItemImage ? (layout.itemImageW ?? 1.05) : 0;
+    const imgH = hasItemImage ? (layout.itemImageH ?? cardH - 0.22) : 0;
+    const textW = hasItemImage ? cardW - imgW - 0.22 : cardW - 0.5;
 
     // 卡片主体
     sl.addShape(pres.shapes.ROUNDED_RECTANGLE, {
@@ -62,7 +72,7 @@ function render(pres, s, C, font) {
       sl.addText(item.title, {
         x: x + 0.95,
         y: y + 0.16,
-        w: cardW - 1.15,
+        w: textW - 0.7,
         h: 0.4,
         fontSize: layout.titleFontSize ?? 15,
         fontFace: font.title || "Arial",
@@ -75,7 +85,7 @@ function render(pres, s, C, font) {
       sl.addText(item.title, {
         x: x + 0.25,
         y: y + 0.2,
-        w: cardW - 0.5,
+        w: textW,
         h: 0.4,
         fontSize: layout.titleFontSize ?? 15,
         fontFace: font.title || "Arial",
@@ -90,7 +100,7 @@ function render(pres, s, C, font) {
       sl.addText(item.desc, {
         x: x + 0.25,
         y: y + 0.7,
-        w: cardW - 0.5,
+        w: textW,
         h: 0.55,
         fontSize: layout.descFontSize ?? 11,
         fontFace: font.body || "Arial",
@@ -104,7 +114,7 @@ function render(pres, s, C, font) {
       sl.addText(item.result, {
         x: x + 0.25,
         y: y + cardH - 0.5,
-        w: cardW - 0.5,
+        w: textW,
         h: 0.28,
         fontSize: layout.resultFontSize ?? 13,
         fontFace: font.body || "Arial",
@@ -112,6 +122,23 @@ function render(pres, s, C, font) {
         align: "left",
         valign: "middle",
       });
+    }
+
+    if (hasItemImage) {
+      addVisualSlot(
+        sl,
+        pres,
+        item.image,
+        {
+          x: x + cardW - imgW - 0.1,
+          y: y + 0.11,
+          w: imgW,
+          h: imgH,
+        },
+        C,
+        font,
+        { placeholderLabel: "IMAGE", fontSize: 9 }
+      );
     }
   });
 }

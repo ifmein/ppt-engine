@@ -1,5 +1,5 @@
 /** 多列内容渲染器 */
-import { addSlideMeta } from "./helpers.js";
+import { addSlideMeta, addVisualSlot } from "./helpers.js";
 
 function render(pres, s, C, font) {
   const sl = pres.addSlide();
@@ -18,8 +18,29 @@ function render(pres, s, C, font) {
   (s.items || []).forEach((item, i) => {
     const x = startX + i * (cardW + gapX);
 
-    // 图标圆圈 — 加阴影
-    if (item.icon) {
+    // 图标圆圈或图片 — 二选一
+    const hasItemImage = !!(
+      item.image &&
+      typeof item.image === "object" &&
+      !Array.isArray(item.image) &&
+      (item.image.path || item.image.src || item.image.placeholder)
+    );
+    if (hasItemImage) {
+      addVisualSlot(
+        sl,
+        pres,
+        item.image,
+        {
+          x: x + cardW / 2 - iconSize / 2,
+          y: yBase,
+          w: layout.itemImageW ?? iconSize,
+          h: layout.itemImageH ?? iconSize,
+        },
+        C,
+        font,
+        { placeholderLabel: "IMG", fontSize: 8 }
+      );
+    } else if (item.icon) {
       sl.addShape(pres.shapes.OVAL, {
         x: x + cardW / 2 - iconSize / 2,
         y: yBase,
