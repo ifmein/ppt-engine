@@ -20,6 +20,7 @@ import * as logger from "./logger.js";
  * @param {boolean} [opts.noValidate] - 跳过校验
  * @param {boolean} [opts.strict] - 严格校验模式
  * @param {string} [opts.baseDir] - 项目根目录（用于主题/插件加载）
+ * @param {string} [opts.themeFile] - CLI 指定的外部主题 YAML 文件路径
  * @returns {Promise<{ outputPath: string, pageCount: number, typeSummary: object }>}
  */
 async function buildFromFile(yamlPath, opts = {}) {
@@ -63,7 +64,7 @@ async function buildFromFile(yamlPath, opts = {}) {
   });
 
   // 解析主题
-  const C = resolveTheme(doc.theme, baseDir);
+  const C = resolveTheme(doc.theme, baseDir, opts.themeFile);
   const font = doc.theme?.font || {};
 
   // 初始化 PptxGenJS

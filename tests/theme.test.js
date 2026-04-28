@@ -1,4 +1,7 @@
 import { describe, it, expect } from "bun:test";
+import { mkdtempSync, writeFileSync } from "fs";
+import { tmpdir } from "os";
+import { join } from "path";
 import { resolveTheme, PALETTES } from "../src/theme/index.js";
 
 describe("resolveTheme", () => {
@@ -27,5 +30,26 @@ describe("resolveTheme", () => {
   it("未知 preset 时 fallback 到默认", () => {
     const C = resolveTheme({ preset: "non-existent-theme" });
     expect(C.primary).toBe(PALETTES["midnight-executive"].primary);
+  });
+
+  it("显式 themeFile 优先于 preset", () => {
+    const dir = mkdtempSync(join(tmpdir(), "ppt-engine-theme-"));
+    const themeFile = join(dir, "my-theme.yaml");
+    writeFileSync(
+      themeFile,
+      [
+        'primary: "112233"',
+        'secondary: "445566"',
+        'accent: "778899"',
+        'white: "FFFFFF"',
+        'dark: "000000"',
+        'gray: "999999"',
+        'light: "EEEEEE"',
+        'muted: "DDDDDD"',
+      ].join("\n")
+    );
+
+    const C = resolveTheme({ preset: "forest-moss" }, process.cwd(), themeFile);
+    expect(C.primary).toBe("112233");
   });
 });

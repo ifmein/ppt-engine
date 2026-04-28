@@ -1,6 +1,7 @@
 /**
  * 主题解析模块
  * 支持：
+ *  0. CLI --theme 指定外部 YAML 文件（最高优先级）
  *  1. preset 名称 → 内置配色
  *  2. 手写 colors 对象覆盖预设
  *  3. 外部 src/themes/*.yaml 文件（Phase 2 扩展）
@@ -45,10 +46,20 @@ function deriveColors(base) {
  * 解析 YAML 中的 theme 配置，返回完整颜色对象
  * @param {object|undefined} theme - YAML theme 节点
  * @param {string} [baseDir] - 项目根目录，用于加载外部主题文件
+ * @param {string} [themeFile] - CLI 指定的外部主题 YAML 文件路径（优先级最高）
  * @returns {object} 完整配色对象
  */
-function resolveTheme(theme, baseDir = process.cwd()) {
+function resolveTheme(theme, baseDir = process.cwd(), themeFile) {
   let result;
+
+  if (themeFile) {
+    if (!existsSync(themeFile)) {
+      throw new Error(`找不到外部主题文件: ${themeFile}`);
+    }
+    result = load(readFileSync(themeFile, "utf-8")) || {};
+    if (theme?.colors) Object.assign(result, theme.colors);
+    return deriveColors(result);
+  }
 
   if (!theme) {
     result = { ...PALETTES[DEFAULT_PRESET] };

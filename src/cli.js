@@ -25,6 +25,7 @@ program
 示例:
   $ bun run.js content/demo-1.yaml
   $ bun run.js content/demo-1.yaml -o out.pptx --open
+  $ bun run.js content/demo-1.yaml --theme ./themes/my-brand.yaml -o out.pptx
   $ bun run.js content/demo-1.yaml --validate-only
   $ bun run.js --list-types
   $ bun run.js --list-themes`
@@ -38,6 +39,7 @@ program
   .option("--validate-only", "仅校验 YAML，不生成文件")
   .option("--no-validate", "跳过 YAML 校验")
   .option("--strict", "严格模式：校验失败即退出（默认仅警告）")
+  .option("--theme <path>", "指定外部主题 YAML 文件（优先于 theme.preset）")
   .option("--verbose", "输出调试日志")
   .option("--quiet", "静默模式，仅输出最终结果")
   .option("--list-types", "列出所有已注册的 slide 类型")
@@ -70,6 +72,12 @@ program
       process.exit(1);
     }
 
+    const themePath = opts.theme ? resolve(opts.theme) : undefined;
+    if (themePath && !existsSync(themePath)) {
+      logger.error(`找不到外部主题文件: ${themePath}`);
+      process.exit(1);
+    }
+
     // 仅校验
     if (opts.validateOnly) {
       await registry.loadPlugins(process.cwd());
@@ -93,6 +101,7 @@ program
         noValidate: !opts.validate,
         strict: opts.strict,
         baseDir: process.cwd(),
+        themeFile: themePath,
       });
 
       const fileSize = statSync(outputPath).size;

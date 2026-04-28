@@ -5,12 +5,12 @@ description: 用 YAML 驱动的本地 ppt-engine 项目生成 .pptx 文件。当
 
 # ppt-engine Skill
 
-使用本地 `~/.agents/skills/ppt-engine/src` 项目生成 PPT，流程为：bootstrap 检查 → 理解需求 → 生成 YAML → 执行渲染 → 返回文件
+使用本地 `~/.agents/skills/ppt-engine/` 项目生成 PPT，流程为：bootstrap 检查 → 理解需求 → 生成 YAML → 执行渲染 → 返回文件
 
 ## 环境路径
 
 ```
-PPT_ENGINE_DIR=~/.agents/skills/ppt-engine/src
+PPT_ENGINE_DIR=~/.agents/skills/ppt-engine/
 ```
 
 ## Step 1：Bootstrap 检查
@@ -18,7 +18,7 @@ PPT_ENGINE_DIR=~/.agents/skills/ppt-engine/src
 每次使用前执行以下检查，**缺什么补什么，不要跳过**：
 
 ```bash
-PPT_ENGINE_DIR="$HOME/.agents/skills/ppt-engine/src"
+PPT_ENGINE_DIR="$HOME/.agents/skills/ppt-engine/"
 
 # 1. 检查 bun
 if ! command -v bun &>/dev/null; then
@@ -70,6 +70,27 @@ slides:
 | `charcoal-minimal`   | 极简炭灰         |
 
 用户未指定风格时，默认使用 `midnight-executive`。
+
+### 自定义主题
+
+推荐方式（外挂文件）：直接在命令行传入主题文件路径：
+
+```bash
+bun run.js content/demo-1.yaml --theme ./themes/my-brand.yaml -o out.pptx --open
+```
+
+外部主题 YAML 建议至少包含以下颜色键（值均为 6 位 hex，且不带 `#`）：
+
+```yaml
+primary: "1E2761"
+secondary: "CADCFC"
+accent: "3B82F6"
+white: "FFFFFF"
+dark: "0D1B3E"
+gray: "64748B"
+light: "F0F4FF"
+muted: "E2E8F0"
+```
 
 ### Slide 类型参考
 
@@ -309,15 +330,21 @@ slides:
 ## Step 4：执行渲染
 
 ```bash
-PPT_ENGINE_DIR="$HOME/.agents/skills/ppt-engine/src"
+PPT_ENGINE_DIR="$HOME/.agents/skills/ppt-engine/"
 OUTPUT_PATH="<确定好的输出路径>"
 YAML_PATH="$PPT_ENGINE_DIR/content/<timestamp>.yaml"
+THEME_PATH="<可选：外部主题文件路径，如 ./themes/my-brand.yaml>"
 
 # 确保 bun 在 PATH 中（macOS 可能需要）
 export PATH="$HOME/.bun/bin:$PATH"
 
 cd "$PPT_ENGINE_DIR"
-bun run.js "$YAML_PATH" -o "$OUTPUT_PATH" --open
+
+# 推荐：使用外挂主题文件
+bun run.js "$YAML_PATH" --theme "$THEME_PATH" -o "$OUTPUT_PATH" --open
+
+# 或：不指定 --theme，改用 YAML 中 theme.preset / 内置主题
+# bun run.js "$YAML_PATH" -o "$OUTPUT_PATH" --open
 ```
 
 **标准渲染流程**：始终加 `--open`，渲染完成后自动用系统默认程序打开文件，无需用户手动找文件。
@@ -331,6 +358,7 @@ bun run.js "$YAML_PATH" -o "$OUTPUT_PATH" --open
 | `--validate-only` | 仅校验 YAML，不生成文件      | 调试 YAML 结构时         |
 | `--no-validate`   | 跳过校验直接渲染             | 校验误报时               |
 | `--strict`        | 校验失败即退出（默认仅警告） | 需要严格保证质量时       |
+| `--theme <path>`  | 使用指定外部主题 YAML 文件   | 需要外挂主题文件时       |
 | `--verbose`       | 输出调试日志                 | 渲染报错需排查时         |
 | `--quiet`         | 静默模式，仅输出最终结果     | 脚本批量调用时           |
 | `--list-types`    | 列出所有已注册 slide 类型    | 确认插件是否加载时       |
@@ -343,6 +371,7 @@ bun run.js "$YAML_PATH" -o "$OUTPUT_PATH" --open
 1. 先用 `--validate-only` 确认 YAML 结构是否有问题
 2. 如校验通过但渲染失败，加 `--verbose` 查看详细日志
 3. 如怀疑校验误报，用 `--no-validate` 跳过校验直接渲染验证
+4. 使用外挂主题时，优先检查 `--theme` 路径是否存在、是否为合法 YAML
 
 ## Step 5：清理临时文件（可选）
 
@@ -359,4 +388,5 @@ rm "$PPT_ENGINE_DIR/content/<timestamp>.yaml"
 - `chart` 类型无数据时引擎会自动降级为文本，不会报错
 - 如果用户提供了具体内容（数据、文字），尽量完整填入 YAML，不要用占位符
 - 用户未指定 `author` 时，`meta.author` 可省略
-- 可用 `--list-types` 和 `--list-themes` 查询引擎当前实际注册的类型和主题，以防插件或自定义主题未正确加载
+- 可用 `--list-types` 和 `--list-themes` 查询引擎当前实际注册的类型和项目内主题（`src/themes/`）
+- 通过 `--theme <path>` 传入的外挂主题不会出现在 `--list-themes` 列表中（按文件路径即时加载）

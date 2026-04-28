@@ -149,13 +149,20 @@ slides:
 | `ocean-gradient`     | 科技深海蓝       |
 | `charcoal-minimal`   | 极简炭灰         |
 
-在 `src/themes/` 目录放置 `.yaml` 文件可新增自定义主题，参考 [`src/themes/example.yaml`](src/themes/example.yaml)。
+可通过 `--theme <path-to-theme.yaml>` 直接加载外挂主题文件：
+
+```bash
+bun run.js content/demo-1.yaml --theme ./themes/my-brand.yaml -o out.pptx
+```
+
+也可在 `src/themes/` 目录放置 `.yaml` 文件新增项目内主题，参考 [`src/themes/example.yaml`](src/themes/example.yaml)。
 
 ## CLI 参考
 
 ```
 bun run.js <content.yaml>              生成 PPT 到 content/
 bun run.js <content.yaml> -o <path>    指定输出路径
+bun run.js <content.yaml> --theme <path> 使用外挂主题 YAML
 bun run.js --list-types                列出所有 slide 类型
 bun run.js --list-themes               列出所有可用主题
 bun run.js <content.yaml> --validate-only   仅校验 YAML
