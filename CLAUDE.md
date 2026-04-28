@@ -15,8 +15,9 @@ bun run.js content/demo-1.yaml -o out.pptx     # specify output path
 bun run.js content/demo-1.yaml --open          # generate + open
 bun run.js content/demo-1.yaml --validate-only # yaml validation only
 bun run.js content/demo-1.yaml --verbose       # debug logging
+bun run.js content/demo-1.yaml --theme ./themes/my-brand.yaml -o out.pptx  # use external theme file
 bun run.js --list-types                      # list registered slide types
-bun run.js --list-themes                     # list available themes
+bun run.js --list-themes                     # list builtin + src/themes themes
 ```
 
 After modifying `src/`, always run `bun test && bun run lint` to confirm nothing broke.
@@ -35,7 +36,7 @@ YAML file  →  cli.js  →  engine.js  →  .pptx file
 
 **`src/renderers/registry.js`** holds a `Map<type, renderFn>`. Built-in renderers are registered statically; `loadPlugins()` scans `src/plugins/` and `import()`s every `.js` file, calling `_registry.set(plugin.type, plugin.render)`. Each renderer file exports `{ type, render }`.
 
-**`src/theme/index.js`** resolution priority: external `src/themes/<preset>.yaml` → built-in `PALETTES[preset]` → hand-written `theme.colors` in YAML → fallback to `midnight-executive`. Hand-written colors are merged on top of the resolved preset.
+**`src/theme/index.js`** resolution priority: CLI `--theme <path>` → external `src/themes/<preset>.yaml` → built-in `PALETTES[preset]` → fallback to `midnight-executive`; hand-written `theme.colors` in YAML are merged on top of the resolved theme.
 
 ## Key Conventions
 
@@ -48,6 +49,7 @@ YAML file  →  cli.js  →  engine.js  →  .pptx file
 - **Validation** is non-blocking by default (errors become warnings); `--strict` makes errors fatal.
 - **Font config** lives at `theme.font: { title, body }` and sets the PPTX document theme head/body fonts. Individual renderers reference `font.title` and `font.body` for text elements.
 - **Layout overrides** — each slide can have a `layout` key with per-renderer coordinates/fontSize that gets spread into PptxGenJS options.
+- **Theme listing boundary** — `--list-themes` includes builtin themes and `src/themes/` files only; ad-hoc files passed via `--theme` are loaded by path and not listed.
 
 ## Renderer Function Signature
 
