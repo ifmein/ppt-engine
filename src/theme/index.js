@@ -3,7 +3,7 @@
  * 支持：
  *  1. preset 名称 → 内置配色
  *  2. 手写 colors 对象覆盖预设
- *  3. 外部 themes/*.yaml 文件（Phase 2 扩展）
+ *  3. 外部 src/themes/*.yaml 文件（Phase 2 扩展）
  */
 import { existsSync, readFileSync, readdirSync } from "fs";
 import { resolve } from "path";
@@ -53,8 +53,8 @@ function resolveTheme(theme, baseDir = process.cwd()) {
   if (!theme) {
     result = { ...PALETTES[DEFAULT_PRESET] };
   } else if (theme.preset) {
-    // 1. 尝试从外部 themes/ 目录加载
-    const externalPath = resolve(baseDir, "themes", `${theme.preset}.yaml`);
+    // 1. 尝试从外部 src/themes/ 目录加载
+    const externalPath = resolve(baseDir, "src", "themes", `${theme.preset}.yaml`);
     if (existsSync(externalPath)) {
       result = load(readFileSync(externalPath, "utf-8")) || {};
       if (theme.colors) Object.assign(result, theme.colors);
@@ -91,7 +91,7 @@ function resolveTheme(theme, baseDir = process.cwd()) {
  */
 function listThemes(baseDir = process.cwd()) {
   const builtin = Object.keys(PALETTES);
-  const themesDir = resolve(baseDir, "themes");
+  const themesDir = resolve(baseDir, "src", "themes");
   if (!existsSync(themesDir)) return builtin;
 
   const external = readdirSync(themesDir)

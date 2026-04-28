@@ -28,14 +28,14 @@ YAML file  →  cli.js  →  engine.js  →  .pptx file
                    ↓
               validate.js     registry.js (renderer map)
               logger.js       renderers/*.js (11 built-in)
-              theme/index.js  plugins/*.js (auto-loaded)
+              theme/index.js  src/plugins/*.js (auto-loaded)
 ```
 
 **`src/engine.js`** is the core orchestrator: load YAML → load plugins → validate → resolve theme → init PptxGenJS → iterate slides calling each renderer → write file.
 
-**`src/renderers/registry.js`** holds a `Map<type, renderFn>`. Built-in renderers are registered statically; `loadPlugins()` scans `plugins/` and `import()`s every `.js` file, calling `_registry.set(plugin.type, plugin.render)`. Each renderer file exports `{ type, render }`.
+**`src/renderers/registry.js`** holds a `Map<type, renderFn>`. Built-in renderers are registered statically; `loadPlugins()` scans `src/plugins/` and `import()`s every `.js` file, calling `_registry.set(plugin.type, plugin.render)`. Each renderer file exports `{ type, render }`.
 
-**`src/theme/index.js`** resolution priority: external `themes/<preset>.yaml` → built-in `PALETTES[preset]` → hand-written `theme.colors` in YAML → fallback to `midnight-executive`. Hand-written colors are merged on top of the resolved preset.
+**`src/theme/index.js`** resolution priority: external `src/themes/<preset>.yaml` → built-in `PALETTES[preset]` → hand-written `theme.colors` in YAML → fallback to `midnight-executive`. Hand-written colors are merged on top of the resolved preset.
 
 ## Key Conventions
 
@@ -66,4 +66,4 @@ Use `addSlideMeta(sl, pres, s, C, font)` from `src/renderers/helpers.js` to rend
 
 ## Plugin System
 
-Drop a `.js` file into `plugins/` — it's auto-loaded at engine startup. The file must export `type` (string) and `render` (function matching the renderer signature). No core code changes needed. See `plugins/README.md` for the full guide, `plugins/quote.js` for a minimal example.
+Drop a `.js` file into `src/plugins/` — it's auto-loaded at engine startup. The file must export `type` (string) and `render` (function matching the renderer signature). No core code changes needed. See `src/plugins/README.md` for the full guide, `src/plugins/quote.js` for a minimal example.

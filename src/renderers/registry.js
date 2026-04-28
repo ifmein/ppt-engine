@@ -1,6 +1,6 @@
 /**
  * 渲染器注册表
- * 内置渲染器自动注册，同时支持从 plugins/ 目录加载外部插件
+ * 内置渲染器自动注册，同时支持从 src/plugins/ 目录加载外部插件
  */
 import { existsSync, readdirSync } from "fs";
 import { resolve } from "path";
@@ -18,8 +18,28 @@ import * as timeline from "./timeline.js";
 import * as content from "./content.js";
 import * as ending from "./ending.js";
 
+// 内置插件（静态导入，兼容 bun build --compile）
+import * as quote from "../plugins/quote.js";
+import * as freeform from "../plugins/freeform.js";
+import * as richContent from "../plugins/rich-content.js";
+
 // 内置渲染器列表
-const BUILTIN = [cover, toc, kpi, chart, cards, table, columns, transition, timeline, content, ending];
+const BUILTIN = [
+  cover,
+  toc,
+  kpi,
+  chart,
+  cards,
+  table,
+  columns,
+  transition,
+  timeline,
+  content,
+  ending,
+  quote,
+  freeform,
+  richContent,
+];
 
 const _registry = new Map();
 
@@ -29,12 +49,12 @@ for (const mod of BUILTIN) {
 }
 
 /**
- * 从 plugins/ 目录加载外部插件
+ * 从 src/plugins/ 目录加载外部插件
  * 每个插件文件需导出 { type: string, render: Function }
  * @param {string} baseDir - 项目根目录
  */
 async function loadPlugins(baseDir = process.cwd()) {
-  const pluginsDir = resolve(baseDir, "plugins");
+  const pluginsDir = resolve(baseDir, "src", "plugins");
   if (!existsSync(pluginsDir)) return;
 
   const files = readdirSync(pluginsDir).filter((f) => f.endsWith(".js") && f !== "README.md");

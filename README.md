@@ -149,7 +149,7 @@ slides:
 | `ocean-gradient`     | 科技深海蓝       |
 | `charcoal-minimal`   | 极简炭灰         |
 
-在 `themes/` 目录放置 `.yaml` 文件可新增自定义主题，参考 [`themes/example.yaml`](themes/example.yaml)。
+在 `src/themes/` 目录放置 `.yaml` 文件可新增自定义主题，参考 [`src/themes/example.yaml`](src/themes/example.yaml)。
 
 ## CLI 参考
 
@@ -176,10 +176,10 @@ bun run dev       # watch 模式，修改 YAML 自动重新生成
 
 ### 新增 Slide 类型
 
-在 `plugins/` 目录创建 `.js` 文件，引擎启动时自动注册：
+在 `src/plugins/` 目录创建 `.js` 文件，引擎启动时自动注册：
 
 ```js
-// plugins/my-type.js
+// src/plugins/my-type.js
 export const type = "my-type";
 
 export function render(pres, s, C, font) {
@@ -188,7 +188,7 @@ export function render(pres, s, C, font) {
 }
 ```
 
-详细开发指南见 [`plugins/README.md`](plugins/README.md)。
+详细开发指南见 [`src/plugins/README.md`](src/plugins/README.md)。
 
 ## 架构
 
@@ -205,8 +205,8 @@ src/
     registry.js     渲染器注册表，支持插件动态加载
     helpers.js      addSlideMeta() 等共享辅助
     <type>.js       每种 slide 类型独立文件（11 个内置，插件会动态扩展）
-plugins/            外部插件（自动注册）
-themes/             外部主题 YAML（自动识别）
+src/plugins/        外部插件（自动注册）
+src/themes/         外部主题 YAML（自动识别）
 content/            内容 YAML 文件
 tests/              bun:test 单元测试
 ```

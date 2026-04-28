@@ -5,9 +5,9 @@
 ## 最小插件示例
 
 ```js
-// plugins/my-type.js
+// src/plugins/my-type.js
 
-import { addSlideMeta } from "../src/renderers/helpers.js";
+import { addSlideMeta } from "../renderers/helpers.js";
 
 function render(pres, s, C, font) {
   const sl = pres.addSlide();

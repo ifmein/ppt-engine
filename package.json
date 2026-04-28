@@ -11,7 +11,8 @@
     "validate": "bun run.js content/demo.yaml --validate-only",
     "lint": "eslint src/",
     "format": "prettier --write src/",
-    "test": "bun test"
+    "test": "bun test",
+    "build": "bun build run.js --compile --outfile dist/ppt-engine"
   },
   "dependencies": {
     "commander": "^14.0.3",

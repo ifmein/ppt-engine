@@ -2,8 +2,8 @@
  * rich-content — 富文本内容页插件
  * 支持 heading / paragraph / list / image / code-block
  */
-import { addSlideMeta } from "../src/renderers/helpers.js";
-import * as logger from "../src/logger.js";
+import { addSlideMeta } from "../renderers/helpers.js";
+import * as logger from "../logger.js";
 
 function resolveColor(value, C, fallback) {
   if (!value) return fallback;

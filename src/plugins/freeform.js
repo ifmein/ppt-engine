@@ -2,8 +2,8 @@
  * freeform — 自由布局插件
  * YAML 通过 blocks 直接定义元素坐标与样式
  */
-import { addSlideMeta } from "../src/renderers/helpers.js";
-import * as logger from "../src/logger.js";
+import { addSlideMeta } from "../renderers/helpers.js";
+import * as logger from "../logger.js";
 
 const PAGE_W = 10;
 const PAGE_H = 5.625;
